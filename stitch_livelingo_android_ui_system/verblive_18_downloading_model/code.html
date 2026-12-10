@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VerbLive - Downloading Model</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#e8ddff",
+            "on-background": "#e2e2e9",
+            "tertiary-fixed": "#6bff8f",
+            "surface-container": "#1e2025",
+            "on-tertiary-container": "#003d17",
+            "surface-dim": "#111318",
+            "on-tertiary": "#003915",
+            "on-primary-container": "#6d0803",
+            "on-tertiary-fixed-variant": "#005321",
+            "on-secondary-fixed": "#21005e",
+            "inverse-on-surface": "#2e3036",
+            "error-container": "#93000a",
+            "secondary-fixed-dim": "#cebdff",
+            "on-surface": "#e2e2e9",
+            "tertiary-container": "#00b452",
+            "primary-fixed-dim": "#ffb4a8",
+            "surface-container-highest": "#33353a",
+            "on-primary-fixed": "#410000",
+            "surface-variant": "#33353a",
+            "on-secondary": "#381385",
+            "outline": "#a78a86",
+            "on-surface-variant": "#dfbfba",
+            "background": "#111318",
+            "on-secondary-container": "#bea8ff",
+            "secondary-container": "#4f319c",
+            "on-primary": "#670401",
+            "secondary": "#cebdff",
+            "on-error": "#690005",
+            "on-secondary-fixed-variant": "#4f319c",
+            "surface-bright": "#37393f",
+            "primary-container": "#fb725e",
+            "on-primary-fixed-variant": "#881e13",
+            "surface-container-lowest": "#0c0e13",
+            "inverse-primary": "#a93628",
+            "tertiary": "#4ae176",
+            "outline-variant": "#58413e",
+            "surface-container-low": "#1a1b21",
+            "surface-tint": "#ffb4a8",
+            "surface-container-high": "#282a2f",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed": "#002109",
+            "primary": "#ffb4a8",
+            "on-error-container": "#ffdad6",
+            "inverse-surface": "#e2e2e9",
+            "primary-fixed": "#ffdad4",
+            "tertiary-fixed-dim": "#4ae176",
+            "surface": "#111318"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 1;
+      display: inline-block;
+      text-transform: none;
+      letter-spacing: normal;
+      word-wrap: normal;
+      white-space: nowrap;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* Neumorphic tactile shadows */
+    .neu-raised {
+      box-shadow: -4px -4px 12px rgba(255, 255, 255, 0.04), 6px 6px 18px rgba(0, 0, 0, 0.65);
+    }
+    .neu-inset {
+      box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.75), inset -2px -2px 5px rgba(255, 255, 255, 0.03);
+    }
+    .neu-inset-glow {
+      box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.9), 0 0 16px rgba(251, 114, 94, 0.15);
+    }
+    .coral-glow {
+      box-shadow: 0 8px 24px rgba(251, 114, 94, 0.38);
+    }
+    .coral-glow-subtle {
+      box-shadow: 0 4px 18px rgba(251, 114, 94, 0.25);
+    }
+    
+    /* Subtle wave animation */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.92); opacity: 0.8; }
+      50% { transform: scale(1.08); opacity: 0.25; }
+      100% { transform: scale(0.92); opacity: 0.8; }
+    }
+    .ring-pulse {
+      animation: pulse-ring 3.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased flex justify-center min-h-screen selection:bg-primary-container selection:text-white">
+<!-- Mobile Device Simulation Frame -->
+<div class="relative w-full max-w-md min-h-screen bg-surface-dim flex flex-col justify-between overflow-hidden shadow-2xl">
+<!-- Ambient Background Lighting (Acoustic Glow) -->
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute bottom-1/4 right-0 w-64 h-64 bg-secondary-container/15 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Status Bar Simulation -->
+<div class="w-full px-6 pt-3 pb-1 flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm select-none z-10">
+<span class="tracking-wide">09:41</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] opacity-80" data-icon="wifi">wifi</span>
+<span class="material-symbols-outlined text-[15px] opacity-80" data-icon="signal_cellular_alt">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary opacity-90" data-icon="battery_full">battery_full</span>
+</div>
+</div>
+<!-- Top Navigation / Modal Header -->
+<header class="relative z-10 flex justify-between items-center w-full px-4 py-3 bg-surface shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+<div class="flex items-center gap-3">
+<button aria-label="Back" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface neu-raised active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_back">arrow_back</span>
+</button>
+<div>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface flex items-center gap-1.5">
+            VerbLive
+            <span class="w-1.5 h-1.5 rounded-full bg-primary-container inline-block"></span>
+</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant -mt-0.5">Model Engine Catalog</p>
+</div>
+</div>
+<!-- Mini Badge for Offline Mode -->
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high neu-inset">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">On-Device AI</span>
+</div>
+</header>
+<!-- Main Content: Focused Download Screen (Cell #18) -->
+<main class="relative z-10 flex-1 flex flex-col justify-center px-5 py-4">
+<!-- Card: Downloading Dialog Box (Neumorphic Slate Plate) -->
+<section class="w-full bg-surface-container-low rounded-lg p-6 neu-raised border border-white/[0.03] flex flex-col items-center text-center relative overflow-hidden">
+<!-- Header Pill Badge -->
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container neu-inset mb-6">
+<span class="material-symbols-outlined text-[16px] text-primary-container" data-icon="cloud_download">cloud_download</span>
+<span class="font-label-md text-label-md text-on-surface-variant tracking-wide font-medium">Model Deployment</span>
+</div>
+<!-- Central Tactile Download Bezel & Glowing Radial -->
+<div class="relative w-36 h-36 flex items-center justify-center my-2">
+<!-- Outer Pulsing Ring -->
+<div class="absolute inset-0 rounded-full border border-primary-container/20 ring-pulse"></div>
+<!-- Mid Recessed Trench -->
+<div class="w-32 h-32 rounded-full bg-surface-container-lowest neu-inset flex items-center justify-center p-3">
+<!-- Center Extruded Tactile Button / Core Indicator -->
+<div class="w-24 h-24 rounded-full bg-surface-container-high neu-raised flex flex-col items-center justify-center relative group">
+<span class="material-symbols-outlined text-primary-container text-[34px] group-hover:translate-y-0.5 transition-transform duration-200" data-icon="download" data-weight="fill" style="font-variation-settings: 'FILL' 1;">download</span>
+<!-- Subtle Underglow Ripple -->
+<div class="absolute inset-0 rounded-full bg-primary-container/10 filter blur-sm -z-10"></div>
+</div>
+</div>
+<!-- Circular Live Progress SVG Track -->
+<svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewbox="0 0 144 144">
+<circle class="opacity-40" cx="72" cy="72" fill="transparent" r="62" stroke="#282a2f" stroke-width="4"></circle>
+<circle class="drop-shadow-[0_0_8px_rgba(251,114,94,0.6)] transition-all duration-700 ease-out" cx="72" cy="72" fill="transparent" r="62" stroke="#fb725e" stroke-dasharray="389.5" stroke-dashoffset="218" stroke-linecap="round" stroke-width="4.5"></circle>
+</svg>
+</div>
+<!-- Target Model Name & Subtitle -->
+<div class="mt-4 mb-2">
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">
+            Downloading Model...
+          </h2>
+<div class="flex items-center justify-center gap-2 mt-1">
+<span class="font-headline-sm text-headline-sm text-primary font-semibold">IndicTrans2</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md">Tamil (தமிழ்)</span>
+</div>
+</div>
+<!-- Download Size & Metrics -->
+<div class="w-full mt-4 mb-2 flex items-center justify-between px-2 text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary-container" data-icon="memory">memory</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">142 MB <span class="text-outline">/ 319 MB</span></span>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-label-lg text-label-lg font-bold text-primary-container">44%</span>
+</div>
+</div>
+<!-- Linear Glowing Neumorphic Track -->
+<div class="w-full h-3 rounded-full bg-surface-container-lowest neu-inset p-0.5 overflow-hidden relative">
+<!-- Filled Bar -->
+<div class="h-full rounded-full bg-gradient-to-r from-primary-fixed-dim via-primary-container to-primary-container coral-glow relative" style="width: 44%;">
+<!-- Specular Highlight Line -->
+<div class="absolute top-0 inset-x-0 h-[1px] bg-white/40 rounded-full"></div>
+</div>
+</div>
+<!-- Transfer Speed & Remaining Time -->
+<div class="w-full mt-2 flex items-center justify-between px-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-tertiary" data-icon="speed">speed</span>
+            4.2 MB/s
+          </span>
+<span class="tracking-wide">~38s remaining</span>
+</div>
+<!-- Informational Note & Background Capability Notice -->
+<div class="mt-5 p-3.5 rounded-DEFAULT bg-surface-container/60 neu-inset w-full text-left flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[18px] mt-0.5 shrink-0" data-icon="info">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            This may take a few minutes. You can continue using <span class="text-on-surface font-semibold">VerbLive</span> or stream videos while the engine compiles in the background.
+          </p>
+</div>
+<!-- SHA-256 Checksum Validation Chip -->
+<div class="mt-3 flex items-center gap-2 text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-tertiary text-[14px]" data-icon="verified_user">verified_user</span>
+<span>Verified Neural Quantization (INT8) • Zero Telemetry</span>
+</div>
+<!-- Action Controls -->
+<div class="w-full mt-6 flex flex-col sm:flex-row gap-3">
+<!-- Background / Minimize Button -->
+<button class="w-full py-3 px-4 rounded-full bg-surface-container font-label-lg text-label-lg text-on-surface font-semibold neu-raised hover:text-primary transition-colors duration-150 active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="open_in_new">open_in_new</span>
+            Run in Background
+          </button>
+<!-- Cancel CTA -->
+<button class="w-full py-3 px-4 rounded-full bg-surface-container-high font-label-lg text-label-lg text-error hover:bg-error-container/20 transition-all duration-150 active:scale-95 neu-raised flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+            Cancel
+          </button>
+</div>
+</section>
+<!-- Quick Tips Card: Ambient Subtitle Floating Integration -->
+<div class="mt-4 px-4 py-3 rounded-DEFAULT bg-surface-container-low/80 border border-white/[0.02] flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary-container neu-raised">
+<span class="material-symbols-outlined text-[18px]" data-icon="subtitles">subtitles</span>
+</div>
+<div class="text-left">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Floating Overlay Active</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ready to caption OTT &amp; video players</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="chevron_right">chevron_right</span>
+</div>
+</main>
+<!-- Shared Bottom Navigation Bar (Semantic Shell: Screen is under Models workflow) -->
+<!-- According to conflict resolution hierarchy: "Models" is the active tab for Screen 18 -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-3 py-2 bg-surface-container shadow-[0_-6px_24px_rgba(0,0,0,0.5)] rounded-t-lg">
+<!-- Nav Item: Home -->
+<button class="flex flex-col items-center justify-center text-outline gap-1 hover:text-primary transition-colors duration-200 active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</button>
+<!-- Nav Item: Captions -->
+<button class="flex flex-col items-center justify-center text-outline gap-1 hover:text-primary transition-colors duration-200 active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined text-[22px]" data-icon="subtitles">subtitles</span>
+<span class="font-label-sm text-label-sm">Captions</span>
+</button>
+<!-- Nav Item: History -->
+<button class="flex flex-col items-center justify-center text-outline gap-1 hover:text-primary transition-colors duration-200 active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined text-[22px]" data-icon="history">history</span>
+<span class="font-label-sm text-label-sm">History</span>
+</button>
+<!-- Nav Item: Models (ACTIVE - Matched with current screen purpose: Downloading Model) -->
+<button class="flex flex-col items-center justify-center text-primary-container font-bold gap-1 active:scale-90 transition-transform duration-150">
+<div class="px-3.5 py-0.5 rounded-full bg-primary-container/15 flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px] text-primary-container" data-icon="memory" data-weight="fill" style="font-variation-settings: 'FILL' 1;">memory</span>
+</div>
+<span class="font-label-sm text-label-sm">Models</span>
+</button>
+<!-- Nav Item: Settings -->
+<button class="flex flex-col items-center justify-center text-outline gap-1 hover:text-primary transition-colors duration-200 active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined text-[22px]" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</button>
+</nav>
+<!-- Safe Area Spacer for Bottom Nav -->
+<div class="h-16 w-full shrink-0"></div>
+</div>
+</body></html>

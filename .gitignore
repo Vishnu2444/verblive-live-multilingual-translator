@@ -1,0 +1,137 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Release signing secrets
+/android/key.properties
+*.jks
+*.keystore
+
+# =====================================
+# Verblive - Additional ignore rules
+# =====================================
+
+# Flutter / Dart generated files
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/build/
+**/coverage/
+
+# Python generated files and environments
+__pycache__/
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+*.pem
+*.p12
+*.pfx
+
+# Android signing files
+key.properties
+keystore.properties
+*.jks
+*.keystore
+
+# AI model weights and downloaded models
+models/
+model_cache/
+huggingface_cache/
+.cache/
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.tflite
+*.argosmodel
+
+# Private audio and video files
+recordings/
+audio_samples/
+video_samples/
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.mp4
+*.mkv
+*.mov
+
+# APKs and generated release packages
+*.apk
+*.aab
+*.apks
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.bak
+
+# Operating system files
+Thumbs.db
+desktop.ini
+
+# Java memory dumps
+*.hprof
+
+# Required VerbLive Android speech models
+!android/app/src/main/assets/sherpa-onnx/gtcrn_simple.onnx
+!android/app/src/main/assets/sherpa-onnx/silero_vad.onnx

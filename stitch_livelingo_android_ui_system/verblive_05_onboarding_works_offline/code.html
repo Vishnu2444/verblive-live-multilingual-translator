@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>LiveLingo - Works Offline</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#37393f",
+            "primary": "#ffb4a8",
+            "surface": "#111318",
+            "secondary-fixed-dim": "#cebdff",
+            "background": "#111318",
+            "inverse-primary": "#a93628",
+            "primary-container": "#fb725e",
+            "on-secondary-container": "#bea8ff",
+            "error": "#ffb4ab",
+            "primary-fixed": "#ffdad4",
+            "on-error": "#690005",
+            "surface-container-lowest": "#0c0e13",
+            "surface-container-high": "#282a2f",
+            "primary-fixed-dim": "#ffb4a8",
+            "surface-variant": "#33353a",
+            "tertiary-fixed-dim": "#4ae176",
+            "tertiary": "#4ae176",
+            "on-tertiary-fixed": "#002109",
+            "surface-container-low": "#1a1b21",
+            "secondary-fixed": "#e8ddff",
+            "on-tertiary": "#003915",
+            "secondary-container": "#4f319c",
+            "on-error-container": "#ffdad6",
+            "on-surface": "#e2e2e9",
+            "surface-tint": "#ffb4a8",
+            "on-tertiary-fixed-variant": "#005321",
+            "outline-variant": "#58413e",
+            "on-primary-fixed-variant": "#881e13",
+            "tertiary-container": "#00b452",
+            "on-primary-container": "#6d0803",
+            "outline": "#a78a86",
+            "on-primary-fixed": "#410000",
+            "on-secondary-fixed": "#21005e",
+            "on-background": "#e2e2e9",
+            "surface-dim": "#111318",
+            "surface-container-highest": "#33353a",
+            "on-primary": "#670401",
+            "error-container": "#93000a",
+            "on-secondary": "#381385",
+            "inverse-surface": "#e2e2e9",
+            "inverse-on-surface": "#2e3036",
+            "on-secondary-fixed-variant": "#4f319c",
+            "on-surface-variant": "#dfbfba",
+            "tertiary-fixed": "#6bff8f",
+            "on-tertiary-container": "#003d17",
+            "surface-container": "#1e2025",
+            "secondary": "#cebdff"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: #0c0e13;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Soft Dark Neumorphic Tokens */
+    .neu-raised-card {
+      background: #191c23;
+      box-shadow: -6px -6px 16px rgba(255, 255, 255, 0.03), 8px 8px 24px rgba(0, 0, 0, 0.75);
+    }
+    
+    .neu-bezel-outer {
+      background: linear-gradient(145deg, #1d2027, #13151b);
+      box-shadow: -8px -8px 20px rgba(255, 255, 255, 0.04), 10px 10px 28px rgba(0, 0, 0, 0.85);
+    }
+
+    .neu-bezel-inner {
+      background: #14161c;
+      box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.8), inset -3px -3px 7px rgba(255, 255, 255, 0.03);
+    }
+
+    .neu-raised-pill {
+      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.05), 4px 4px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .coral-glow-btn {
+      box-shadow: 0 10px 28px rgba(251, 114, 94, 0.4), -2px -2px 8px rgba(255, 255, 255, 0.15);
+    }
+
+    .coral-glow-btn:active {
+      transform: scale(0.98);
+      box-shadow: inset 2px 2px 6px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(251, 114, 94, 0.25);
+    }
+
+    .pulse-ring {
+      animation: pulse-ring 3s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(0.9);
+        opacity: 0.8;
+      }
+      50% {
+        transform: scale(1.18);
+        opacity: 0.15;
+      }
+      100% {
+        transform: scale(1.35);
+        opacity: 0;
+      }
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen flex items-center justify-center p-0 sm:p-4">
+<!-- Android Device Canvas (Full mobile portrait frame matching onboarding flow) -->
+<div class="relative w-full max-w-[412px] h-[884px] max-h-[915px] bg-surface flex flex-col justify-between overflow-hidden sm:rounded-lg shadow-[0_25px_60px_rgba(0,0,0,0.9)] sm:border border-surface-container-high/30">
+<!-- Top System & App Bar Container -->
+<header class="w-full flex-shrink-0 z-20">
+<!-- Android Status Bar -->
+<div class="w-full px-6 pt-3 pb-1 flex justify-between items-center text-outline text-[13px] font-label-md">
+<span class="font-bold tracking-tight text-on-surface">9:41</span>
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-[16px]">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[16px]">wifi</span>
+<span class="material-symbols-outlined text-[17px]">battery_full</span>
+</div>
+</div>
+<!-- App Header: Exact TopAppBar Token Structure -->
+<div class="w-full px-5 py-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center neu-raised-pill">
+<span class="material-symbols-outlined text-primary-container text-[20px]" data-weight="fill">graphic_eq</span>
+</div>
+<span class="font-headline-lg text-headline-md font-bold tracking-tight text-on-surface">LiveLingo</span>
+</div>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low neu-raised-pill font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors active:scale-95 duration-150" type="button">
+          Skip
+        </button>
+</div>
+</header>
+<!-- Canvas / Main Hero Body (Neumorphic Central Exhibit) -->
+<main class="w-full flex-1 flex flex-col items-center justify-center px-6 relative z-10">
+<!-- Tactile Neumorphic Visual Plinth -->
+<div class="relative w-full max-w-[320px] aspect-[4/3.8] rounded-lg neu-raised-card p-4 flex flex-col items-center justify-center border border-white/[0.03] mb-6">
+<!-- Ambient Radial Glow backdrop -->
+<div class="absolute w-44 h-44 rounded-full bg-primary-container/10 filter blur-2xl pointer-events-none"></div>
+<div class="absolute w-28 h-28 rounded-full bg-tertiary/10 filter blur-xl pointer-events-none -bottom-2"></div>
+<!-- Ambient Ripple Animation behind center disk -->
+<div class="absolute w-40 h-40 rounded-full border border-primary-container/20 pulse-ring pointer-events-none"></div>
+<!-- Concentric Neumorphic Recessed & Raised Shield Halo -->
+<div class="relative w-36 h-36 rounded-full neu-bezel-outer p-2.5 flex items-center justify-center">
+<div class="w-full h-full rounded-full neu-bezel-inner flex items-center justify-center relative">
+<!-- Graphic: Crossed-out offline cloud & signal emblem -->
+<div class="relative flex items-center justify-center">
+<span class="material-symbols-outlined text-[54px] text-on-surface/90" style="font-variation-settings: 'wght' 350;">cloud_off</span>
+<!-- Subtle micro diagonal slashed line accent -->
+<div class="absolute w-14 h-[3px] bg-primary-container rounded-full rotate-[42deg] shadow-[0_0_12px_rgba(251,114,94,0.8)]"></div>
+</div>
+<!-- Floating Privacy Badge Anchor -->
+<div class="absolute -bottom-2.5 bg-surface-container-high/90 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10 flex items-center gap-1.5 shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
+<span class="material-symbols-outlined text-tertiary text-[14px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="text-[10px] font-label-sm uppercase tracking-wider text-tertiary font-bold">100% On-Device</span>
+</div>
+</div>
+</div>
+<!-- Secondary telemetry reassurance badge tag -->
+<div class="mt-5 flex items-center gap-2 bg-surface-container-lowest/80 px-3 py-1.5 rounded-full border border-white/[0.04]">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse shadow-[0_0_8px_#4ae176]"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Whisper &amp; IndicTrans Local Neural Engines</span>
+</div>
+</div>
+<!-- Typography Stack -->
+<div class="w-full text-center max-w-[340px]">
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight mb-2.5">
+          Works Completely Offline
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Use powerful on-device AI models anytime, anywhere. No internet connection or subscription required.
+        </p>
+</div>
+</main>
+<!-- Bottom Actions & Navigation Controls -->
+<footer class="w-full flex-shrink-0 px-6 pb-6 pt-2 flex flex-col items-center gap-4 z-20">
+<!-- Stepper / Pagination Dots (Step 3 of 3 Active) -->
+<div aria-label="Onboarding Progress" class="flex items-center gap-2 mb-1" role="tablist">
+<span aria-label="Step 1" class="w-2 h-2 rounded-full bg-surface-variant transition-all duration-300"></span>
+<span aria-label="Step 2" class="w-2 h-2 rounded-full bg-surface-variant transition-all duration-300"></span>
+<!-- Active 3rd Dot: Pill shape, coral fill -->
+<span aria-label="Step 3 active" class="w-6 h-2 rounded-full bg-primary-container shadow-[0_0_12px_rgba(251,114,94,0.6)] transition-all duration-300"></span>
+</div>
+<!-- Main Action CTA: Vibrant Coral Pill -->
+<button class="w-full py-4 rounded-full bg-primary-container text-on-primary font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-2 coral-glow-btn transition-transform duration-150" type="button">
+<span>Next</span>
+<span class="material-symbols-outlined text-[20px] font-bold">arrow_forward</span>
+</button>
+<!-- Trust Footnote Pill -->
+<div class="flex items-center gap-1.5 text-outline text-[11px] font-label-sm">
+<span class="material-symbols-outlined text-[13px] text-tertiary">lock</span>
+<span>Zero telemetry • Audio never leaves your device</span>
+</div>
+<!-- Android Home Navigation Indicator Bar -->
+<div class="w-32 h-1 bg-surface-bright/40 rounded-full mt-2"></div>
+</footer>
+</div>
+</body></html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>LiveLingo - Overlay Permission</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#37393f",
+            "primary": "#ffb4a8",
+            "surface": "#111318",
+            "secondary-fixed-dim": "#cebdff",
+            "background": "#111318",
+            "inverse-primary": "#a93628",
+            "primary-container": "#fb725e",
+            "on-secondary-container": "#bea8ff",
+            "error": "#ffb4ab",
+            "primary-fixed": "#ffdad4",
+            "on-error": "#690005",
+            "surface-container-lowest": "#0c0e13",
+            "surface-container-high": "#282a2f",
+            "primary-fixed-dim": "#ffb4a8",
+            "surface-variant": "#33353a",
+            "tertiary-fixed-dim": "#4ae176",
+            "tertiary": "#4ae176",
+            "on-tertiary-fixed": "#002109",
+            "surface-container-low": "#1a1b21",
+            "secondary-fixed": "#e8ddff",
+            "on-tertiary": "#003915",
+            "secondary-container": "#4f319c",
+            "on-error-container": "#ffdad6",
+            "on-surface": "#e2e2e9",
+            "surface-tint": "#ffb4a8",
+            "on-tertiary-fixed-variant": "#005321",
+            "outline-variant": "#58413e",
+            "on-primary-fixed-variant": "#881e13",
+            "tertiary-container": "#00b452",
+            "on-primary-container": "#6d0803",
+            "outline": "#a78a86",
+            "on-primary-fixed": "#410000",
+            "on-secondary-fixed": "#21005e",
+            "on-background": "#e2e2e9",
+            "surface-dim": "#111318",
+            "surface-container-highest": "#33353a",
+            "on-primary": "#670401",
+            "error-container": "#93000a",
+            "on-secondary": "#381385",
+            "inverse-surface": "#e2e2e9",
+            "inverse-on-surface": "#2e3036",
+            "on-secondary-fixed-variant": "#4f319c",
+            "on-surface-variant": "#dfbfba",
+            "tertiary-fixed": "#6bff8f",
+            "on-tertiary-container": "#003d17",
+            "surface-container": "#1e2025",
+            "secondary": "#cebdff"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    /* Neumorphic tactile shadows from style guidance */
+    .neu-convex {
+      background: #1e2025;
+      box-shadow: -4px -4px 10px rgba(255, 255, 255, 0.04), 6px 6px 16px rgba(0, 0, 0, 0.60);
+    }
+    .neu-inset {
+      background: #14161b;
+      box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.70), inset -2px -2px 5px rgba(255, 255, 255, 0.03);
+    }
+    .neu-pill-btn {
+      box-shadow: 0 8px 24px rgba(251, 114, 94, 0.35), -2px -2px 6px rgba(255, 255, 255, 0.08);
+    }
+    .neu-pill-btn:active {
+      box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.4);
+    }
+    .neu-pill-secondary {
+      box-shadow: -3px -3px 8px rgba(255, 255, 255, 0.03), 4px 4px 12px rgba(0, 0, 0, 0.5);
+    }
+    .waveform-bar {
+      animation: wave 1.2s ease-in-out infinite alternate;
+    }
+    @keyframes wave {
+      0% { height: 4px; }
+      100% { height: 16px; }
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex items-center justify-center p-0 md:p-6 select-none">
+<!-- Mobile Android Frame Wrapper -->
+<main class="w-full max-w-md h-[884px] md:h-[880px] bg-surface flex flex-col justify-between overflow-hidden relative md:rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)]">
+<!-- Android Status Bar Simulation -->
+<header class="w-full px-6 pt-3 pb-1 flex justify-between items-center text-on-surface-variant text-[12px] font-medium tracking-wide z-20 shrink-0">
+<span class="font-semibold text-on-surface">9:41</span>
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-[16px]">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[16px]">wifi</span>
+<span class="material-symbols-outlined text-[18px]">battery_full</span>
+</div>
+</header>
+<!-- Top Navigation & Flow Progress -->
+<nav class="w-full px-5 py-3 flex items-center justify-between z-20 shrink-0">
+<!-- Back Button -->
+<button class="w-10 h-10 rounded-full neu-convex flex items-center justify-center text-on-surface active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<!-- Step Indicator Pill -->
+<div class="neu-inset px-4 py-1.5 rounded-full flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface font-semibold tracking-normal">Step 2 of 3: Floating Subtitles</span>
+</div>
+<!-- Skip Button -->
+<button class="font-label-lg text-label-lg text-outline hover:text-on-surface px-2 py-1 transition-colors">
+        Skip
+      </button>
+</nav>
+<!-- Scrollable Contextual Canvas -->
+<section class="flex-1 px-5 overflow-y-auto overflow-x-hidden flex flex-col items-center justify-start space-y-5 pt-1 pb-4">
+<!-- Tactile Neumorphic Hero Mockup: Android "Display over other apps" Preview -->
+<div class="w-full relative py-2 flex items-center justify-center">
+<!-- Ambient Radial Glow Behind HUD -->
+<div class="absolute w-44 h-44 bg-primary-container/15 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Android App Canvas Simulation (Streaming Player Background) -->
+<div class="w-full max-w-[340px] h-[190px] rounded-2xl bg-surface-container-low border border-surface-bright/20 p-3 relative overflow-hidden shadow-2xl flex flex-col justify-between">
+<!-- Mock Video Player Header -->
+<div class="flex items-center justify-between text-on-surface-variant/60 text-xs z-0">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-[14px]">smart_display</span>
+<span class="font-label-sm text-[11px] font-medium">Streaming Anime • EP 14</span>
+</div>
+<div class="flex space-x-1">
+<span class="w-2 h-2 rounded-full bg-surface-variant"></span>
+<span class="w-2 h-2 rounded-full bg-surface-variant"></span>
+</div>
+</div>
+<!-- Video Background Artwork Accent -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container/60 to-transparent pointer-events-none"></div>
+<!-- Subtle Play/Pause Overlay indicator -->
+<div class="absolute inset-0 flex items-center justify-center opacity-30 pointer-events-none">
+<span class="material-symbols-outlined text-4xl text-on-surface">play_circle</span>
+</div>
+<!-- Draggable Snap Guides (Dotted Visuals) -->
+<div class="absolute inset-3 border border-dashed border-primary/30 rounded-xl pointer-events-none flex items-center justify-center">
+<span class="text-[9px] uppercase tracking-widest text-primary/40 font-bold px-2 py-0.5 rounded bg-surface/80">HUD Safe Area</span>
+</div>
+<!-- Floating Neumorphic Subtitle HUD (The Hero Feature) -->
+<div class="relative z-10 w-full rounded-xl bg-surface-container-high/90 backdrop-blur-md p-3 neu-convex border border-white/5 transform translate-y-1 shadow-[0_8px_20px_rgba(0,0,0,0.7)]">
+<!-- HUD Drag Handle & Controls -->
+<div class="flex items-center justify-between pb-1.5 border-b border-surface-variant/30">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary-container" style="font-variation-settings: 'FILL' 1;">drag_indicator</span>
+<span class="font-label-sm text-label-sm text-primary-fixed font-bold tracking-tight">LiveLingo Overlay</span>
+</div>
+<div class="flex items-center space-x-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[13px] hover:text-white cursor-pointer">open_with</span>
+<span class="material-symbols-outlined text-[13px] hover:text-white cursor-pointer">close</span>
+</div>
+</div>
+<!-- Multilingual Subtitle Preview Content -->
+<div class="pt-2 text-center space-y-0.5">
+<p class="font-body-sm text-[11px] text-outline tracking-normal">これは本当にすごいです！</p>
+<p class="font-headline-sm text-[13px] text-white font-bold tracking-tight text-shadow drop-shadow-md">
+                "This translation floats over any app!"
+              </p>
+</div>
+</div>
+<!-- Progress Bar at bottom of media -->
+<div class="w-full flex items-center space-x-2 z-0 pt-2">
+<span class="text-[9px] text-outline">14:20</span>
+<div class="flex-1 h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="w-2/3 h-full bg-primary-container"></div>
+</div>
+<span class="text-[9px] text-outline">24:00</span>
+</div>
+</div>
+</div>
+<!-- Section Tag & Core Headline -->
+<div class="w-full text-center space-y-2">
+<div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full neu-inset">
+<span class="material-symbols-outlined text-[14px] text-primary-container">layers</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">System Overlay Permission</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight px-2">
+          Allow Display Over Other Apps
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[340px] mx-auto leading-relaxed">
+          LiveLingo needs permission to display floating subtitles on top of any video, stream, or audio app so you can watch movies and videos with live translations seamlessly.
+        </p>
+</div>
+<!-- Android System Settings Simulation Card -->
+<div class="w-full neu-convex rounded-2xl p-4 border border-white/5 space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-xl neu-inset flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[22px]">picture_in_picture_alt</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-[15px] font-bold text-on-surface">LiveLingo: Floating Subtitle HUD</h2>
+<p class="font-body-sm text-body-sm text-outline">Enables draggable picture-in-picture subtitle box</p>
+</div>
+</div>
+<!-- Tactile Glowing Toggle Simulation -->
+<div class="w-13 h-7 w-12 rounded-full neu-inset p-1 flex items-center justify-end cursor-pointer bg-surface-container-lowest">
+<div class="w-5 h-5 rounded-full bg-tertiary shadow-[0_0_10px_rgba(74,225,118,0.7)] flex items-center justify-center transform transition-transform">
+<span class="material-symbols-outlined text-on-tertiary text-[12px] font-bold">check</span>
+</div>
+</div>
+</div>
+<!-- Privacy & Protection Capsule -->
+<div class="pt-2 border-t border-surface-variant/40 flex items-center justify-center space-x-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-tertiary">verified_user</span>
+<span class="font-label-sm text-[11px] font-medium tracking-wide">
+            Zero Screen Recording • Only renders text overlay
+          </span>
+</div>
+</div>
+</section>
+<!-- Bottom Action Section (Anchored Actions) -->
+<footer class="w-full px-5 pt-3 pb-6 flex flex-col space-y-3 z-20 shrink-0 bg-gradient-to-t from-surface via-surface to-transparent">
+<!-- Primary Coral CTA Button with Neumorphic Glow -->
+<button class="w-full py-4 rounded-full bg-primary-container text-white font-headline-sm text-headline-sm font-bold tracking-normal neu-pill-btn flex items-center justify-center space-x-2 active:scale-[0.98] transition-all">
+<span>Grant Overlay Permission</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<!-- Secondary Cancel / Deferred Action -->
+<button class="w-full py-3 rounded-full neu-pill-secondary text-outline hover:text-on-surface font-label-lg text-label-lg font-semibold tracking-wide transition-all active:scale-[0.98]">
+        Not now
+      </button>
+<!-- Android Gesture Navigation Bar Line -->
+<div class="w-full flex justify-center pt-2">
+<div class="w-32 h-1 rounded-full bg-surface-variant"></div>
+</div>
+</footer>
+</main>
+<!-- Interactive script for toggle micro-interaction -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggle = document.querySelector('.cursor-pointer.neu-inset');
+      if (toggle) {
+        let active = true;
+        toggle.addEventListener('click', () => {
+          active = !active;
+          const knob = toggle.querySelector('div');
+          if (active) {
+            toggle.classList.remove('justify-start');
+            toggle.classList.add('justify-end');
+            knob.classList.remove('bg-surface-variant', 'shadow-none');
+            knob.classList.add('bg-tertiary', 'shadow-[0_0_10px_rgba(74,225,118,0.7)]');
+            knob.innerHTML = '<span class="material-symbols-outlined text-on-tertiary text-[12px] font-bold">check</span>';
+          } else {
+            toggle.classList.remove('justify-end');
+            toggle.classList.add('justify-start');
+            knob.classList.remove('bg-tertiary', 'shadow-[0_0_10px_rgba(74,225,118,0.7)]');
+            knob.classList.add('bg-surface-variant');
+            knob.innerHTML = '';
+          }
+        });
+      }
+    });
+  </script>
+</body></html>

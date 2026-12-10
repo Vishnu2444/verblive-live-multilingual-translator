@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LiveLingo - Language Setup</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Forms and Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration verbatim -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#21005e",
+            "inverse-on-surface": "#2e3036",
+            "secondary-fixed-dim": "#cebdff",
+            "tertiary-fixed": "#6bff8f",
+            "surface-container-low": "#1a1b21",
+            "background": "#111318",
+            "inverse-surface": "#e2e2e9",
+            "on-secondary-fixed-variant": "#4f319c",
+            "secondary": "#cebdff",
+            "error": "#ffb4ab",
+            "primary-fixed": "#ffdad4",
+            "tertiary-fixed-dim": "#4ae176",
+            "on-tertiary": "#003915",
+            "surface-bright": "#37393f",
+            "outline-variant": "#58413e",
+            "surface-container-highest": "#33353a",
+            "secondary-container": "#4f319c",
+            "on-error-container": "#ffdad6",
+            "on-primary": "#670401",
+            "on-secondary-container": "#bea8ff",
+            "on-surface-variant": "#dfbfba",
+            "on-primary-container": "#6d0803",
+            "secondary-fixed": "#e8ddff",
+            "surface-container": "#1e2025",
+            "surface-tint": "#ffb4a8",
+            "on-surface": "#e2e2e9",
+            "on-tertiary-fixed": "#002109",
+            "surface-dim": "#111318",
+            "error-container": "#93000a",
+            "outline": "#a78a86",
+            "on-error": "#690005",
+            "inverse-primary": "#a93628",
+            "on-tertiary-fixed-variant": "#005321",
+            "on-tertiary-container": "#003d17",
+            "tertiary-container": "#00b452",
+            "primary-fixed-dim": "#ffb4a8",
+            "on-secondary": "#381385",
+            "on-primary-fixed": "#410000",
+            "surface-variant": "#33353a",
+            "on-primary-fixed-variant": "#881e13",
+            "surface-container-high": "#282a2f",
+            "tertiary": "#4ae176",
+            "primary": "#ffb4a8",
+            "surface": "#111318",
+            "primary-container": "#fb725e",
+            "on-background": "#e2e2e9",
+            "surface-container-lowest": "#0c0e13"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Neumorphic Soft Surface Accents */
+    .neu-convex {
+      background-color: #1e2025;
+      box-shadow: -4px -4px 10px rgba(255, 255, 255, 0.04), 6px 6px 16px rgba(0, 0, 0, 0.60);
+    }
+    .neu-convex-sm {
+      background-color: #1e2025;
+      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.04), 4px 4px 10px rgba(0, 0, 0, 0.50);
+    }
+    .neu-concave {
+      background-color: #111318;
+      box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.70), inset -2px -2px 5px rgba(255, 255, 255, 0.03);
+    }
+    .neu-glow-primary {
+      box-shadow: 0 8px 24px rgba(251, 114, 94, 0.35);
+    }
+    /* Material symbols styling */
+    .material-symbols-outlined {
+      font-size: 22px;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md text-body-md flex justify-center antialiased selection:bg-primary-container selection:text-on-primary select-none p-0 sm:p-6 md:p-8">
+<!-- Mobile Viewport Canvas Container (Android 20:9 Aspect Ratio Emulator Container) -->
+<main class="w-full max-w-md bg-surface-container-lowest min-h-screen sm:min-h-[844px] sm:max-h-[920px] sm:rounded-lg sm:border sm:border-surface-variant flex flex-col justify-between relative overflow-hidden shadow-2xl">
+<!-- Top Status Bar & App Bar Area -->
+<header class="w-full pt-3 px-4 pb-2 z-10">
+<!-- Android Hardware Status Notch Row -->
+<div class="flex items-center justify-between text-outline text-label-sm font-label-sm mb-2 px-1">
+<span>09:41</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-outline" style="font-size: 14px;">network_wifi</span>
+<span class="material-symbols-outlined text-outline" style="font-size: 14px;">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-outline" style="font-size: 14px;">battery_full</span>
+</div>
+</div>
+<!-- Top Navigation & Flow Step Progress Indicator -->
+<div class="flex items-center justify-between py-2">
+<button aria-label="Go Back" class="w-10 h-10 rounded-full neu-convex-sm flex items-center justify-center text-on-surface hover:text-primary transition-colors active:scale-95 duration-150 focus:outline-none" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<!-- Step Pill Badge -->
+<div class="px-3 py-1 rounded-full neu-concave flex items-center gap-2 border border-outline-variant/30">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-md text-label-md text-primary tracking-wide">Screen 6 / 10</span>
+</div>
+<button class="font-label-md text-label-md text-outline hover:text-on-surface px-2 py-1 transition-colors" type="button">
+          Skip
+        </button>
+</div>
+<!-- Onboarding Step Indicator Track -->
+<div class="w-full grid grid-cols-6 gap-1.5 mt-2 px-1">
+<div class="h-1 rounded-full bg-primary-container"></div>
+<div class="h-1 rounded-full bg-primary-container"></div>
+<div class="h-1 rounded-full bg-primary-container"></div>
+<div class="h-1 rounded-full bg-primary-container"></div>
+<div class="h-1 rounded-full bg-primary-container"></div>
+<div class="h-1 rounded-full bg-primary-container neu-glow-primary"></div>
+</div>
+</header>
+<!-- Scrollable Language Setup Canvas -->
+<div class="flex-1 overflow-y-auto px-4 py-2 space-y-4 no-scrollbar">
+<!-- Screen Headline Block -->
+<div class="space-y-1 mt-1">
+<div class="flex items-center gap-2 text-primary-container font-label-md text-label-md tracking-wider">
+<span class="material-symbols-outlined" style="font-size: 18px;">translate</span>
+<span>INITIAL LOCALIZATION</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          Choose Your Preferred Language
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Configure default speech and subtitle languages for on-device real-time transcription.
+        </p>
+</div>
+<!-- Section: App Interface Language -->
+<section class="space-y-2">
+<label class="block font-label-md text-label-md text-outline uppercase tracking-wider" for="app-lang-select">
+          App Interface Language
+        </label>
+<!-- Recessed Neumorphic Select Card -->
+<div class="p-3.5 rounded-DEFAULT neu-convex border border-surface-bright/20 flex items-center justify-between cursor-pointer transition-transform active:scale-[0.99] group hover:border-outline-variant/60" id="app-lang-select">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-full neu-concave flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined" style="font-size: 20px;">language</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">English (US)</div>
+<div class="font-body-sm text-body-sm text-outline">System Default • Complete UI &amp; Prompts</div>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full flex items-center justify-center text-outline group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</section>
+<!-- Section: Target Subtitle Translation Language -->
+<section class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-outline uppercase tracking-wider">
+            Subtitle Language (Initial)
+          </label>
+<span class="text-tertiary font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 13px;">check_circle</span>
+            Offline Model Ready
+          </span>
+</div>
+<!-- Active Selected Card (Highlighted with Soft Inset Rim and Accent) -->
+<div class="p-4 rounded-DEFAULT neu-convex border border-primary-container/40 relative overflow-hidden group">
+<!-- Ambient Glow Corner Indicator -->
+<div class="absolute -right-6 -bottom-6 w-20 h-20 bg-primary-container/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined" style="font-size: 22px;">subtitles</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface" id="selected-lang-name">Tamil</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-primary font-label-sm text-label-sm border border-outline-variant/30">தமிழ்</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">IndicTrans2 Engine (319 MB Offline Package)</p>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 16px; font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+<!-- Quick Switcher Bar inside Card -->
+<div class="pt-2 border-t border-surface-variant/40 flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-outline">Engine: IndicTrans2 v1.4</span>
+<button class="text-primary hover:text-primary-container font-label-md text-label-md flex items-center gap-1 transition-colors" type="button">
+<span>Change model</span>
+<span class="material-symbols-outlined" style="font-size: 16px;">tune</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Section: Quick-Select Chips for Popular Regional & Global Languages -->
+<section class="space-y-2">
+<label class="block font-label-md text-label-md text-outline uppercase tracking-wider">
+          Quick Select Popular Subtitle Languages
+        </label>
+<div class="grid grid-cols-2 gap-2" id="quick-lang-grid">
+<!-- Tamil Chip (Active state) -->
+<button class="lang-chip p-2.5 rounded-lg flex items-center justify-between bg-primary-container text-on-primary-container neu-glow-primary transition-all duration-150 border border-primary-container" onclick="selectLang(this, 'Tamil', 'தமிழ்', 'IndicTrans2 Engine (319 MB Offline Package)')" type="button">
+<div class="flex items-center gap-2 text-left">
+<span class="material-symbols-outlined" style="font-size: 18px;">radio_button_checked</span>
+<div>
+<div class="font-label-lg text-label-lg font-bold">Tamil</div>
+<div class="text-[11px] opacity-80">தமிழ்</div>
+</div>
+</div>
+<span class="material-symbols-outlined" style="font-size: 16px;">download_done</span>
+</button>
+<!-- English Chip -->
+<button class="lang-chip p-2.5 rounded-lg flex items-center justify-between neu-convex text-on-surface hover:text-primary transition-all duration-150 border border-surface-variant/50" onclick="selectLang(this, 'English', 'English (UK/US)', 'Whisper Base (142 MB Offline Package)')" type="button">
+<div class="flex items-center gap-2 text-left">
+<span class="material-symbols-outlined text-outline" style="font-size: 18px;">radio_button_unchecked</span>
+<div>
+<div class="font-label-lg text-label-lg font-bold">English</div>
+<div class="text-[11px] text-outline">Native</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" style="font-size: 16px;">download_done</span>
+</button>
+<!-- Hindi Chip -->
+<button class="lang-chip p-2.5 rounded-lg flex items-center justify-between neu-convex text-on-surface hover:text-primary transition-all duration-150 border border-surface-variant/50" onclick="selectLang(this, 'Hindi', 'हिन्दी', 'IndicTrans2 Engine (319 MB Offline Package)')" type="button">
+<div class="flex items-center gap-2 text-left">
+<span class="material-symbols-outlined text-outline" style="font-size: 18px;">radio_button_unchecked</span>
+<div>
+<div class="font-label-lg text-label-lg font-bold">Hindi</div>
+<div class="text-[11px] text-outline">हिन्दी</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary" style="font-size: 16px;">bolt</span>
+</button>
+<!-- Japanese Chip -->
+<button class="lang-chip p-2.5 rounded-lg flex items-center justify-between neu-convex text-on-surface hover:text-primary transition-all duration-150 border border-surface-variant/50" onclick="selectLang(this, 'Japanese', '日本語', 'Argos Translate (276 MB Offline Package)')" type="button">
+<div class="flex items-center gap-2 text-left">
+<span class="material-symbols-outlined text-outline" style="font-size: 18px;">radio_button_unchecked</span>
+<div>
+<div class="font-label-lg text-label-lg font-bold">Japanese</div>
+<div class="text-[11px] text-outline">日本語</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary" style="font-size: 16px;">bolt</span>
+</button>
+<!-- Korean Chip -->
+<button class="lang-chip p-2.5 rounded-lg flex items-center justify-between neu-convex text-on-surface hover:text-primary transition-all duration-150 border border-surface-variant/50" onclick="selectLang(this, 'Korean', '한국어', 'Argos Translate (284 MB Offline Package)')" type="button">
+<div class="flex items-center gap-2 text-left">
+<span class="material-symbols-outlined text-outline" style="font-size: 18px;">radio_button_unchecked</span>
+<div>
+<div class="font-label-lg text-label-lg font-bold">Korean</div>
+<div class="text-[11px] text-outline">한국어</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary" style="font-size: 16px;">bolt</span>
+</button>
+<!-- Spanish Chip -->
+<button class="lang-chip p-2.5 rounded-lg flex items-center justify-between neu-convex text-on-surface hover:text-primary transition-all duration-150 border border-surface-variant/50" onclick="selectLang(this, 'Spanish', 'Español', 'M2M-100 Tiny (190 MB Offline Package)')" type="button">
+<div class="flex items-center gap-2 text-left">
+<span class="material-symbols-outlined text-outline" style="font-size: 18px;">radio_button_unchecked</span>
+<div>
+<div class="font-label-lg text-label-lg font-bold">Spanish</div>
+<div class="text-[11px] text-outline">Español</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary" style="font-size: 16px;">bolt</span>
+</button>
+</div>
+<button class="w-full py-2.5 px-3 rounded-lg neu-concave text-on-surface-variant hover:text-on-surface flex items-center justify-center gap-2 font-label-md text-label-md transition-colors border border-surface-variant/30 mt-1" type="button">
+<span class="material-symbols-outlined" style="font-size: 18px;">search</span>
+<span>Browse 60+ more supported languages</span>
+</button>
+</section>
+<!-- Offline Machine Learning Tip Bento Container -->
+<div class="p-3.5 rounded-DEFAULT neu-concave border border-outline-variant/30 flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container/40 text-secondary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined" style="font-size: 18px;">offline_bolt</span>
+</div>
+<div class="space-y-0.5">
+<h2 class="font-label-md text-label-md text-on-surface">Zero Data &amp; 100% Offline</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            LiveLingo performs continuous live transcription locally on your neural chip. You can switch dialects or download lightweight offline translation packs anytime in Model Settings.
+          </p>
+</div>
+</div>
+</div>
+<!-- Bottom Sticky Primary CTA Pill Bar (Design System Match) -->
+<footer class="p-4 bg-surface-container-lowest/90 backdrop-blur-md border-t border-surface-variant/30 space-y-2 z-20">
+<!-- Big Coral Pill Button -->
+<button class="w-full py-3.5 px-6 rounded-full bg-primary-container text-white font-label-lg text-label-lg flex items-center justify-center gap-2 neu-glow-primary active:scale-[0.98] transition-transform duration-150 focus:outline-none" onclick="handleContinue()" type="button">
+<span class="font-bold tracking-wide">Continue</span>
+<span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span>
+</button>
+<!-- Micro Navigation Helper -->
+<div class="flex items-center justify-center gap-1.5 text-label-sm font-label-sm text-outline pt-0.5">
+<span class="material-symbols-outlined" style="font-size: 14px;">security</span>
+<span>Audio stream never leaves this device</span>
+</div>
+<!-- Android System Gesture Home Pill Handle -->
+<div class="w-32 h-1 bg-surface-bright rounded-full mx-auto mt-2"></div>
+</footer>
+</main>
+<!-- Interactive State Logic -->
+<script>
+    function selectLang(btnElement, name, nativeName, modelInfo) {
+      // Reset all chips
+      const chips = document.querySelectorAll('.lang-chip');
+      chips.forEach(chip => {
+        chip.className = 'lang-chip p-2.5 rounded-lg flex items-center justify-between neu-convex text-on-surface hover:text-primary transition-all duration-150 border border-surface-variant/50';
+        const icon = chip.querySelector('.material-symbols-outlined');
+        if (icon) {
+          icon.textContent = 'radio_button_unchecked';
+          icon.classList.add('text-outline');
+        }
+      });
+
+      // Highlight selected chip
+      btnElement.className = 'lang-chip p-2.5 rounded-lg flex items-center justify-between bg-primary-container text-on-primary-container neu-glow-primary transition-all duration-150 border border-primary-container';
+      const activeIcon = btnElement.querySelector('.material-symbols-outlined');
+      if (activeIcon) {
+        activeIcon.textContent = 'radio_button_checked';
+        activeIcon.classList.remove('text-outline');
+      }
+
+      // Update Subtitle Language Header Card
+      const nameElem = document.getElementById('selected-lang-name');
+      if (nameElem) {
+        nameElem.textContent = name;
+        const nativeBadge = nameElem.nextElementSibling;
+        if (nativeBadge) nativeBadge.textContent = nativeName;
+        const subtitleDesc = nameElem.parentElement.nextElementSibling;
+        if (subtitleDesc) subtitleDesc.textContent = modelInfo;
+      }
+    }
+
+    function handleContinue() {
+      // Feedback pulse simulation for button press
+      const btn = event.currentTarget;
+      btn.classList.add('scale-95');
+      setTimeout(() => {
+        btn.classList.remove('scale-95');
+        alert("Language Setup saved: Selected target language is active for real-time translation.");
+      }, 150);
+    }
+  </script>
+</body></html>

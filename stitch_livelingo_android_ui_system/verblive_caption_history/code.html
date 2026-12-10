@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VerbLive - Caption History</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#4ae176",
+            "on-tertiary-container": "#003d17",
+            "on-tertiary-fixed-variant": "#005321",
+            "outline": "#a78a86",
+            "tertiary-container": "#00b452",
+            "on-secondary": "#381385",
+            "surface-container-lowest": "#0c0e13",
+            "on-background": "#e2e2e9",
+            "outline-variant": "#58413e",
+            "surface-tint": "#ffb4a8",
+            "on-secondary-fixed-variant": "#4f319c",
+            "secondary": "#cebdff",
+            "error": "#ffb4ab",
+            "inverse-surface": "#e2e2e9",
+            "surface": "#111318",
+            "on-secondary-container": "#bea8ff",
+            "on-error-container": "#ffdad6",
+            "primary-container": "#fb725e",
+            "on-primary-container": "#6d0803",
+            "secondary-container": "#4f319c",
+            "on-surface": "#e2e2e9",
+            "surface-container": "#1e2025",
+            "background": "#111318",
+            "on-tertiary": "#003915",
+            "secondary-fixed-dim": "#cebdff",
+            "on-tertiary-fixed": "#002109",
+            "tertiary-fixed": "#6bff8f",
+            "tertiary-fixed-dim": "#4ae176",
+            "surface-bright": "#37393f",
+            "surface-container-low": "#1a1b21",
+            "on-primary-fixed": "#410000",
+            "on-primary": "#670401",
+            "surface-variant": "#33353a",
+            "primary": "#ffb4a8",
+            "primary-fixed": "#ffdad4",
+            "surface-container-highest": "#33353a",
+            "on-error": "#690005",
+            "secondary-fixed": "#e8ddff",
+            "surface-dim": "#111318",
+            "error-container": "#93000a",
+            "on-primary-fixed-variant": "#881e13",
+            "inverse-on-surface": "#2e3036",
+            "surface-container-high": "#282a2f"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .neu-convex {
+      background: #1a1b21;
+      box-shadow: -4px -4px 10px rgba(255, 255, 255, 0.04), 6px 6px 16px rgba(0, 0, 0, 0.65);
+    }
+    .neu-convex-card {
+      background: linear-gradient(145deg, #1f2128, #18191f);
+      box-shadow: -3px -3px 8px rgba(255, 255, 255, 0.03), 5px 5px 14px rgba(0, 0, 0, 0.55);
+    }
+    .neu-recessed {
+      background: #0f1015;
+      box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.70), inset -2px -2px 5px rgba(255, 255, 255, 0.03);
+    }
+    .neu-pill-active {
+      background: #fb725e;
+      box-shadow: 0 4px 16px rgba(251, 114, 94, 0.38);
+    }
+    .glow-coral {
+      box-shadow: 0 6px 20px rgba(251, 114, 94, 0.35);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased min-h-screen pb-28 selection:bg-primary-container selection:text-on-primary-container font-body-md text-body-md">
+<!-- TOP APP BAR (Shared Component Anchor) -->
+<header class="bg-surface shadow-[0_4px_20px_rgba(0,0,0,0.5)] docked full-width top-0 sticky z-40">
+<div class="flex justify-between items-center w-full px-4 py-3 max-w-2xl mx-auto">
+<!-- Leading Brand & Live Indicator -->
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full neu-convex flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[22px]">graphic_eq</span>
+</div>
+<div>
+<div class="text-headline-md font-headline-lg font-bold tracking-tight text-on-surface flex items-center gap-2">
+<span>VerbLive</span>
+<span class="text-label-sm font-label-sm uppercase tracking-wider px-2 py-0.5 rounded-full bg-surface-container-high text-primary-container border border-outline-variant/30">AI Live</span>
+</div>
+<p class="text-label-md font-label-md text-outline">Caption History &amp; Sessions</p>
+</div>
+</div>
+<!-- Trailing Action Cluster -->
+<div class="flex items-center gap-2">
+<button class="w-9 h-9 rounded-full neu-convex flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors duration-150 active:scale-95" title="Filter Records">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+<button class="w-9 h-9 rounded-full neu-convex flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors duration-150 active:scale-95" title="Settings">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- MAIN VIEW CONTAINER -->
+<main class="max-w-2xl mx-auto px-4 pt-4 space-y-5">
+<!-- RECESSED SEARCH TRAY -->
+<section>
+<div class="neu-recessed rounded-full px-4 py-2.5 flex items-center gap-3 border border-outline-variant/20 focus-within:border-primary-container/60 transition-colors">
+<span class="material-symbols-outlined text-outline text-[20px]">search</span>
+<input class="bg-transparent border-0 outline-none ring-0 focus:ring-0 text-on-surface placeholder:text-outline/70 w-full text-body-md font-body-md p-0" placeholder="Search transcripts, languages, apps..." type="text"/>
+<button class="text-outline hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">mic</span>
+</button>
+</div>
+<!-- FILTER CHIPS PILL TRAY -->
+<div class="flex items-center gap-2 overflow-x-auto pt-3 pb-1 no-scrollbar">
+<button class="neu-pill-active text-white px-4 py-1.5 rounded-full text-label-md font-label-md shrink-0 flex items-center gap-1.5 shadow-sm">
+<span>All</span>
+<span class="bg-black/20 text-white/90 text-label-sm px-1.5 py-0.2 rounded-full font-bold">24</span>
+</button>
+<button class="neu-convex text-on-surface-variant hover:text-on-surface px-3.5 py-1.5 rounded-full text-label-md font-label-md shrink-0 flex items-center gap-1.5 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[15px] text-[#FF0000]">play_circle</span>
+<span>YouTube</span>
+</button>
+<button class="neu-convex text-on-surface-variant hover:text-on-surface px-3.5 py-1.5 rounded-full text-label-md font-label-md shrink-0 flex items-center gap-1.5 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[15px] text-[#E50914]">movie</span>
+<span>Netflix</span>
+</button>
+<button class="neu-convex text-on-surface-variant hover:text-on-surface px-3.5 py-1.5 rounded-full text-label-md font-label-md shrink-0 flex items-center gap-1.5 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[15px] text-tertiary">groups</span>
+<span>Meetings</span>
+</button>
+<button class="neu-convex text-on-surface-variant hover:text-on-surface px-3.5 py-1.5 rounded-full text-label-md font-label-md shrink-0 flex items-center gap-1.5 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[15px] text-secondary">language</span>
+<span>Chrome</span>
+</button>
+</div>
+</section>
+<!-- LIVE RUNNING SESSION BANNER (Acoustic Mini Hub) -->
+<section class="neu-convex-card rounded-lg p-3.5 border border-primary-container/20 relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 w-32 h-32 bg-primary-container/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="w-10 h-10 rounded-full neu-recessed flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px] animate-pulse">radio_button_checked</span>
+</div>
+<span class="absolute -top-0.5 -right-0.5 w-3 h-3 bg-primary-container rounded-full border-2 border-surface"></span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-label-sm font-label-sm uppercase tracking-wide text-primary-container font-bold">Active Engine</span>
+<span class="text-body-sm text-outline">• Offline Whisper Base</span>
+</div>
+<p class="text-body-md font-headline-sm text-on-surface font-semibold">Capturing audio from background media</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="w-8 h-8 rounded-full neu-convex flex items-center justify-center text-primary-container active:scale-90 transition-transform" title="Pause">
+<span class="material-symbols-outlined text-[18px]">pause</span>
+</button>
+<button class="w-8 h-8 rounded-full neu-convex flex items-center justify-center text-on-surface-variant active:scale-90 transition-transform" title="Overlay">
+<span class="material-symbols-outlined text-[18px]">picture_in_picture_alt</span>
+</button>
+</div>
+</div>
+</section>
+<!-- GROUPED SECTION: TODAY -->
+<section class="space-y-3">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]">calendar_today</span>
+<h2 class="text-headline-sm font-headline-sm font-bold text-on-surface">Today</h2>
+<span class="text-label-sm font-label-sm bg-surface-container-high px-2 py-0.5 rounded-full text-outline">2 sessions</span>
+</div>
+<button class="text-label-md font-label-md text-primary hover:underline flex items-center gap-1">
+          Select
+        </button>
+</div>
+<!-- Card 1: One Piece -->
+<article class="neu-convex-card rounded-lg p-4 space-y-3 transition-transform duration-150 hover:-translate-y-0.5">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-full neu-convex flex items-center justify-center text-[#FF0000] shrink-0">
+<span class="material-symbols-outlined text-[22px]">smart_display</span>
+</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">YouTube</span>
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded-full bg-tertiary/15 text-tertiary flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-[12px]">verified</span>
+                  98% accuracy
+                </span>
+<span class="text-body-sm text-outline">10:24 PM</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mt-1 font-semibold">One Piece - Episode 1100</h3>
+</div>
+</div>
+<button class="text-outline hover:text-on-surface p-1 rounded-full active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<!-- Translation flow & Details pill tray -->
+<div class="neu-recessed rounded-DEFAULT p-3 space-y-2">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-bold text-secondary">JA (Japanese)</span>
+<span class="material-symbols-outlined text-outline text-[16px]">arrow_forward</span>
+<span class="font-bold text-primary-container">TA (Tamil)</span>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+<span>23:45</span>
+</div>
+</div>
+<!-- Live Preview Snippet -->
+<div class="border-t border-outline-variant/15 pt-2 text-body-sm text-on-surface-variant/90 italic">
+            "これは本当にすごい！ (இது உண்மையிலேயே அற்புதம்!)"
+          </div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2 text-label-md font-label-md text-outline">
+<span class="material-symbols-outlined text-[16px]">subtitles</span>
+<span>412 Captions Generated</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="neu-convex px-3 py-1.5 rounded-full text-label-md font-label-md text-on-surface hover:text-primary flex items-center gap-1 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>SRT</span>
+</button>
+<button class="bg-primary-container text-white px-3.5 py-1.5 rounded-full text-label-md font-label-md font-bold flex items-center gap-1.5 glow-coral active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>View Transcript</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2: Japanese Conversational Lesson -->
+<article class="neu-convex-card rounded-lg p-4 space-y-3 transition-transform duration-150 hover:-translate-y-0.5">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-full neu-convex flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[22px]">public</span>
+</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">Chrome</span>
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-secondary flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-[12px]">memory</span>
+                  Offline Whisper
+                </span>
+<span class="text-body-sm text-outline">01:10 PM</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mt-1 font-semibold">Japanese Conversational Lesson</h3>
+</div>
+</div>
+<button class="text-outline hover:text-on-surface p-1 rounded-full active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<!-- Translation flow -->
+<div class="neu-recessed rounded-DEFAULT p-3 space-y-2">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-bold text-secondary">JA (Japanese)</span>
+<span class="material-symbols-outlined text-outline text-[16px]">arrow_forward</span>
+<span class="font-bold text-on-surface">EN (English)</span>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+<span>14:10</span>
+</div>
+</div>
+<div class="border-t border-outline-variant/15 pt-2 text-body-sm text-on-surface-variant/90 italic">
+            "今日はお会いできて嬉しいです。 (Nice to meet you today.)"
+          </div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2 text-label-md font-label-md text-outline">
+<span class="material-symbols-outlined text-[16px]">volume_up</span>
+<span>Audio stream recorded</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="neu-convex px-3 py-1.5 rounded-full text-label-md font-label-md text-on-surface hover:text-primary flex items-center gap-1 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span>Share</span>
+</button>
+<button class="neu-convex px-3 py-1.5 rounded-full text-label-md font-label-md text-primary-container font-bold flex items-center gap-1 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+<span>Review</span>
+</button>
+</div>
+</div>
+</article>
+</section>
+<!-- GROUPED SECTION: YESTERDAY -->
+<section class="space-y-3 pt-2">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[18px]">history_toggle_off</span>
+<h2 class="text-headline-sm font-headline-sm font-bold text-on-surface">Yesterday</h2>
+<span class="text-label-sm font-label-sm bg-surface-container-high px-2 py-0.5 rounded-full text-outline">2 sessions</span>
+</div>
+<span class="text-body-sm text-outline">Oct 24</span>
+</div>
+<!-- Card 3: Your Name -->
+<article class="neu-convex-card rounded-lg p-4 space-y-3 transition-transform duration-150 hover:-translate-y-0.5">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-full neu-convex flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined text-[22px]">video_library</span>
+</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">VLC Player</span>
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-tertiary flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+                  96% accuracy
+                </span>
+<span class="text-body-sm text-outline">09:30 PM</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mt-1 font-semibold">Movie - Your Name (Kimi no Na wa)</h3>
+</div>
+</div>
+<button class="text-outline hover:text-on-surface p-1 rounded-full active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<div class="neu-recessed rounded-DEFAULT p-3">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-bold text-secondary">JA (Japanese)</span>
+<span class="material-symbols-outlined text-outline text-[16px]">arrow_forward</span>
+<span class="font-bold text-primary-container">TA (Tamil)</span>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+<span>1h 42m</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-label-md font-label-md text-outline">1,820 subtitle blocks</span>
+<div class="flex items-center gap-2">
+<button class="neu-convex px-3 py-1.5 rounded-full text-label-md font-label-md text-on-surface hover:text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>VTT</span>
+</button>
+<button class="neu-convex px-3 py-1.5 rounded-full text-label-md font-label-md text-on-surface hover:text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Inspect</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 4: Queen of Tears -->
+<article class="neu-convex-card rounded-lg p-4 space-y-3 transition-transform duration-150 hover:-translate-y-0.5">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-full neu-convex flex items-center justify-center text-[#E50914] shrink-0">
+<span class="material-symbols-outlined text-[22px]">movie</span>
+</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">Netflix</span>
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">On-Device AI</span>
+<span class="text-body-sm text-outline">06:15 PM</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mt-1 font-semibold">K-Drama - Queen of Tears</h3>
+</div>
+</div>
+<button class="text-outline hover:text-on-surface p-1 rounded-full active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<div class="neu-recessed rounded-DEFAULT p-3">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-bold text-secondary">KO (Korean)</span>
+<span class="material-symbols-outlined text-outline text-[16px]">arrow_forward</span>
+<span class="font-bold text-on-surface">EN (English)</span>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+<span>58:12</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-label-md font-label-md text-outline">945 subtitle blocks</span>
+<div class="flex items-center gap-2">
+<button class="neu-convex px-3 py-1.5 rounded-full text-label-md font-label-md text-on-surface hover:text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>SRT</span>
+</button>
+<button class="neu-convex px-3 py-1.5 rounded-full text-label-md font-label-md text-on-surface hover:text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Inspect</span>
+</button>
+</div>
+</div>
+</article>
+</section>
+<!-- QUICK ACTION FLOATING/DOCKED UTILITY DOCK -->
+<section class="neu-convex rounded-lg p-3 flex items-center justify-between border border-outline-variant/15 mt-6 mb-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">inventory_2</span>
+<span class="text-body-md font-headline-sm text-on-surface font-semibold">Bulk Operations</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="neu-convex text-on-surface hover:text-primary-container px-3 py-1.5 rounded-full text-label-md font-label-md font-semibold flex items-center gap-1.5 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[16px]">download_for_offline</span>
+<span>Export All (SRT/VTT)</span>
+</button>
+<button class="neu-recessed text-error hover:text-error/80 px-3 py-1.5 rounded-full text-label-md font-label-md font-semibold flex items-center gap-1 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[16px]">delete_sweep</span>
+<span>Clear History</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BOTTOM NAVIGATION BAR (Shared Component Anchor) -->
+<!-- Contextual State Lock: Current page is 'Caption History', so the 'History' tab is strictly active -->
+<nav class="fixed bottom-0 left-0 w-full z-50 rounded-t-lg bg-surface-container shadow-[0_-6px_24px_rgba(0,0,0,0.5)]">
+<div class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-3 py-2 bg-surface-container max-w-2xl mx-auto left-0 right-0">
+<!-- Tab 1: Home -->
+<a class="flex flex-col items-center justify-center text-outline gap-1 hover:text-primary transition-colors duration-200 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<!-- Tab 2: Captions -->
+<a class="flex flex-col items-center justify-center text-outline gap-1 hover:text-primary transition-colors duration-200 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[24px]">subtitles</span>
+<span class="text-label-sm font-label-sm">Captions</span>
+</a>
+<!-- Tab 3: History (ACTIVE DESTINATION) -->
+<a class="flex flex-col items-center justify-center text-primary-container font-bold gap-1 active:scale-90 transition-transform duration-150 relative" href="#">
+<div class="w-12 h-7 rounded-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px] text-primary-container" style="font-variation-settings: 'FILL' 1;">history</span>
+</div>
+<span class="text-label-sm font-label-sm text-primary-container">History</span>
+</a>
+<!-- Tab 4: Models -->
+<a class="flex flex-col items-center justify-center text-outline gap-1 hover:text-primary transition-colors duration-200 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[24px]">memory</span>
+<span class="text-label-sm font-label-sm">Models</span>
+</a>
+<!-- Tab 5: Settings -->
+<a class="flex flex-col items-center justify-center text-outline gap-1 hover:text-primary transition-colors duration-200 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="text-label-sm font-label-sm">Settings</span>
+</a>
+</div>
+</nav>
+</body></html>

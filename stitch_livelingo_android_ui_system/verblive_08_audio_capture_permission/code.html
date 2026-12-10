@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VerbLive - Audio Capture Permission</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#37393f",
+            "primary": "#ffb4a8",
+            "surface": "#111318",
+            "secondary-fixed-dim": "#cebdff",
+            "background": "#111318",
+            "inverse-primary": "#a93628",
+            "primary-container": "#fb725e",
+            "on-secondary-container": "#bea8ff",
+            "error": "#ffb4ab",
+            "primary-fixed": "#ffdad4",
+            "on-error": "#690005",
+            "surface-container-lowest": "#0c0e13",
+            "surface-container-high": "#282a2f",
+            "primary-fixed-dim": "#ffb4a8",
+            "surface-variant": "#33353a",
+            "tertiary-fixed-dim": "#4ae176",
+            "tertiary": "#4ae176",
+            "on-tertiary-fixed": "#002109",
+            "surface-container-low": "#1a1b21",
+            "secondary-fixed": "#e8ddff",
+            "on-tertiary": "#003915",
+            "secondary-container": "#4f319c",
+            "on-error-container": "#ffdad6",
+            "on-surface": "#e2e2e9",
+            "surface-tint": "#ffb4a8",
+            "on-tertiary-fixed-variant": "#005321",
+            "outline-variant": "#58413e",
+            "on-primary-fixed-variant": "#881e13",
+            "tertiary-container": "#00b452",
+            "on-primary-container": "#6d0803",
+            "outline": "#a78a86",
+            "on-primary-fixed": "#410000",
+            "on-secondary-fixed": "#21005e",
+            "on-background": "#e2e2e9",
+            "surface-dim": "#111318",
+            "surface-container-highest": "#33353a",
+            "on-primary": "#670401",
+            "error-container": "#93000a",
+            "on-secondary": "#381385",
+            "inverse-surface": "#e2e2e9",
+            "inverse-on-surface": "#2e3036",
+            "on-secondary-fixed-variant": "#4f319c",
+            "on-surface-variant": "#dfbfba",
+            "tertiary-fixed": "#6bff8f",
+            "on-tertiary-container": "#003d17",
+            "surface-container": "#1e2025",
+            "secondary": "#cebdff"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    
+    /* Neumorphic Extrusion (Convex) */
+    .neu-convex {
+      background: #1e2025;
+      box-shadow: -5px -5px 12px rgba(255, 255, 255, 0.035), 7px 7px 18px rgba(0, 0, 0, 0.65);
+    }
+    
+    /* Neumorphic Recessed Bay (Concave / Inset) */
+    .neu-inset {
+      background: #14161b;
+      box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.75), inset -3px -3px 7px rgba(255, 255, 255, 0.025);
+    }
+
+    /* Primary Coral Glow */
+    .coral-glow {
+      box-shadow: 0 10px 28px rgba(251, 114, 94, 0.38), -2px -2px 6px rgba(255, 255, 255, 0.1) inset;
+    }
+
+    /* Ambient Pulse Animation for Digital Flow */
+    @keyframes wavePulse {
+      0%, 100% { height: 12px; opacity: 0.4; }
+      50% { height: 28px; opacity: 1; }
+    }
+    .wave-bar {
+      animation: wavePulse 1.2s ease-in-out infinite;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased flex justify-center items-center min-h-screen p-0 sm:p-6 select-none font-body-md">
+<!-- Mobile Android Frame Wrapper -->
+<main class="w-full max-w-[412px] h-[915px] max-h-screen bg-surface flex flex-col justify-between overflow-hidden relative shadow-[0_24px_60px_rgba(0,0,0,0.85)] sm:rounded-[40px] border border-surface-variant/40">
+<!-- Android Native Status Bar -->
+<header class="w-full px-6 pt-3 pb-1 flex justify-between items-center text-on-surface-variant z-20">
+<span class="font-label-md text-label-md font-bold tracking-tight text-on-surface">9:41</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">wifi</span>
+<span class="material-symbols-outlined text-[16px]">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[18px]">battery_full</span>
+</div>
+</header>
+<!-- Top Navigation Header (Permission Flow Step 1) -->
+<nav aria-label="Permission Navigation" class="w-full px-4 py-2 flex items-center justify-between z-20">
+<!-- Back Button -->
+<button aria-label="Go back" class="w-10 h-10 rounded-full neu-convex flex items-center justify-center text-on-surface hover:text-primary transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_back">arrow_back</span>
+</button>
+<!-- Step Indicator Pill -->
+<div class="neu-inset px-3.5 py-1.5 rounded-full flex items-center gap-1.5 border border-white/5">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Step 1 of 3: System Audio</span>
+</div>
+<!-- Skip Button -->
+<button class="px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors active:scale-95">
+        Skip
+      </button>
+</nav>
+<!-- Scrollable Central Content Canvas -->
+<section class="flex-1 px-5 pt-2 pb-2 flex flex-col items-center justify-start overflow-y-auto no-scrollbar z-10">
+<!-- Hero Visual Card: Android Internal Audio Capture Flow Diagram -->
+<div class="w-full neu-convex rounded-[28px] p-5 my-2 relative overflow-hidden border border-white/5">
+<!-- Subtle Ambient Glow in background -->
+<div class="absolute -right-8 -top-8 w-36 h-36 bg-primary-container/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="absolute -left-8 -bottom-8 w-36 h-36 bg-secondary-container/15 rounded-full blur-2xl pointer-events-none"></div>
+<!-- System Architecture Schematic -->
+<div class="w-full flex items-center justify-between relative px-2 py-4">
+<!-- Source App / Media Mockup (Convex) -->
+<div class="flex flex-col items-center gap-2 z-10">
+<div class="w-20 h-24 neu-inset rounded-2xl p-1.5 flex flex-col justify-between border border-white/5 relative">
+<!-- Mock Video Screen -->
+<div class="w-full h-11 bg-surface-container rounded-lg flex items-center justify-center overflow-hidden relative">
+<span class="material-symbols-outlined text-primary-container text-lg" data-icon="smart_display">smart_display</span>
+<div class="absolute bottom-1 left-1.5 right-1.5 h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-2/3 h-full bg-primary-container"></div>
+</div>
+</div>
+<!-- Stream App Badges -->
+<div class="flex justify-around items-center pt-0.5">
+<span class="material-symbols-outlined text-[13px] text-outline" data-icon="music_note">music_note</span>
+<span class="material-symbols-outlined text-[13px] text-primary" data-icon="movie">movie</span>
+<span class="material-symbols-outlined text-[13px] text-outline" data-icon="podcasts">podcasts</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">Media Stream</span>
+</div>
+<!-- Digital Direct Pipeline with animated wave & bypass indicator -->
+<div class="flex-1 flex flex-col items-center px-1 z-10">
+<!-- No Mic Bypass Indicator -->
+<div class="neu-inset px-2.5 py-1 rounded-full flex items-center gap-1 mb-2 border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary text-[13px]" data-icon="mic_off">mic_off</span>
+<span class="font-label-sm text-[9px] text-tertiary font-bold tracking-tight">Zero Mic Capture</span>
+</div>
+<!-- Flow Frequency Waveform Bars -->
+<div class="flex items-center gap-1.5 py-1.5">
+<span class="w-1 bg-primary-container/40 rounded-full wave-bar" style="animation-delay: 0.1s;"></span>
+<span class="w-1 bg-primary-container rounded-full wave-bar" style="animation-delay: 0.3s;"></span>
+<span class="w-1.5 bg-primary-container rounded-full wave-bar" style="animation-delay: 0.5s; height: 32px;"></span>
+<span class="w-1 bg-primary-container rounded-full wave-bar" style="animation-delay: 0.2s;"></span>
+<span class="w-1 bg-primary-container/40 rounded-full wave-bar" style="animation-delay: 0.4s;"></span>
+</div>
+<!-- Directional Stream Signal -->
+<div class="flex items-center gap-0.5 text-primary-container/70 mt-1">
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</div>
+</div>
+<!-- Target: Shielded VerbLive Processing Engine Chip -->
+<div class="flex flex-col items-center gap-2 z-10">
+<div class="w-20 h-24 neu-convex rounded-2xl p-2 flex flex-col items-center justify-center relative border border-primary-container/30 bg-surface-container">
+<!-- Live Coral Engine Core Icon -->
+<div class="w-11 h-11 rounded-xl bg-primary-container/15 flex items-center justify-center coral-glow border border-primary-container/40">
+<span class="material-symbols-outlined text-primary-container text-2xl" data-icon="graphic_eq">graphic_eq</span>
+</div>
+<span class="font-label-sm text-[10px] text-primary-container font-extrabold mt-2 tracking-tight">VerbLive</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Encrypted AI</span>
+</div>
+</div>
+<!-- Pill Status Strip on Illustration Foot -->
+<div class="mt-3 pt-3 border-t border-white/5 flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1.5 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            Android 10+ Internal Playback API
+          </span>
+<span class="text-outline">Lossless 48kHz</span>
+</div>
+</div>
+<!-- Typography Section -->
+<div class="w-full text-center mt-3 mb-4 px-1">
+<div class="inline-block px-3 py-1 rounded-full bg-surface-container-high/60 neu-inset text-primary-container font-label-sm text-label-sm tracking-widest font-extrabold uppercase mb-2">
+          ANDROID SYSTEM ACCESS
+        </div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">
+          Allow Audio Capture
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 px-2 leading-relaxed">
+          Let VerbLive capture internal audio directly from your favorite media apps (YouTube, Netflix, Spotify, Chrome) to generate live, precise subtitles in real-time.
+        </p>
+</div>
+<!-- Neumorphic Inset Info / Security Spec Card -->
+<div class="w-full neu-inset rounded-2xl p-4 flex flex-col gap-3.5 border border-white/5 mb-3">
+<!-- Bullet 1: Internal Stream Only -->
+<div class="flex items-start gap-3.5">
+<div class="w-8 h-8 rounded-xl bg-surface-container neu-convex flex-shrink-0 flex items-center justify-center text-primary-container mt-0.5">
+<span class="material-symbols-outlined text-[18px]" data-icon="surround_sound">surround_sound</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Internal Stream Only</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+              Captures pure digital sound without background room noise, speech bleed, or room echo.
+            </span>
+</div>
+</div>
+<!-- Divider Line -->
+<div class="w-full h-px bg-white/[0.04]"></div>
+<!-- Bullet 2: Total Privacy Guarantee -->
+<div class="flex items-start gap-3.5">
+<div class="w-8 h-8 rounded-xl bg-surface-container neu-convex flex-shrink-0 flex items-center justify-center text-tertiary mt-0.5">
+<span class="material-symbols-outlined text-[18px]" data-icon="verified_user">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Total Privacy Guarantee</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+              Raw audio buffers are processed entirely on-device in volatile memory and instantly wiped.
+            </span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Action Bay & Android Navigation Gesture Bar -->
+<footer class="w-full px-5 pb-5 pt-2 flex flex-col items-center gap-3 z-20 bg-gradient-to-t from-surface via-surface to-transparent">
+<!-- Primary Coral CTA Button -->
+<button class="w-full py-4 px-6 rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 coral-glow active:scale-[0.98] transition-transform duration-150">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle">check_circle</span>
+<span>Grant Audio Capture Permission</span>
+</button>
+<!-- Secondary Ghost Pill Button -->
+<button class="w-full py-3 px-6 rounded-full font-label-md text-label-md text-outline hover:text-on-surface transition-colors active:scale-95 text-center">
+        Not now / Skip for later
+      </button>
+<!-- Android Home Bar Pill -->
+<div class="w-32 h-1 rounded-full bg-surface-variant/80 mt-1 mb-0.5"></div>
+</footer>
+</main>
+</body></html>

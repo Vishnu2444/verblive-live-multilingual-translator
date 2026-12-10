@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VerbLive - Settings &amp; Preferences</title>
+<!-- Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#4ae176",
+            "on-tertiary-container": "#003d17",
+            "on-tertiary-fixed-variant": "#005321",
+            "outline": "#a78a86",
+            "tertiary-container": "#00b452",
+            "on-secondary": "#381385",
+            "surface-container-lowest": "#0c0e13",
+            "on-background": "#e2e2e9",
+            "outline-variant": "#58413e",
+            "surface-tint": "#ffb4a8",
+            "on-secondary-fixed-variant": "#4f319c",
+            "secondary": "#cebdff",
+            "error": "#ffb4ab",
+            "inverse-surface": "#e2e2e9",
+            "surface": "#111318",
+            "on-secondary-container": "#bea8ff",
+            "on-error-container": "#ffdad6",
+            "primary-container": "#fb725e",
+            "on-secondary-fixed": "#21005e",
+            "on-surface-variant": "#dfbfba",
+            "inverse-primary": "#a93628",
+            "primary-fixed-dim": "#ffb4a8",
+            "secondary-container": "#4f319c",
+            "on-surface": "#e2e2e9",
+            "surface-container": "#1e2025",
+            "background": "#111318",
+            "on-tertiary": "#003915",
+            "on-primary-container": "#6d0803",
+            "secondary-fixed-dim": "#cebdff",
+            "on-tertiary-fixed": "#002109",
+            "tertiary-fixed": "#6bff8f",
+            "tertiary-fixed-dim": "#4ae176",
+            "surface-bright": "#37393f",
+            "surface-container-low": "#1a1b21",
+            "on-primary-fixed": "#410000",
+            "on-primary": "#670401",
+            "surface-variant": "#33353a",
+            "primary": "#ffb4a8",
+            "primary-fixed": "#ffdad4",
+            "surface-container-highest": "#33353a",
+            "on-error": "#690005",
+            "secondary-fixed": "#e8ddff",
+            "surface-dim": "#111318",
+            "error-container": "#93000a",
+            "on-primary-fixed-variant": "#881e13",
+            "inverse-on-surface": "#2e3036",
+            "surface-container-high": "#282a2f"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+            "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+            "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+            "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Neumorphic Lighting & Tactile Foundations */
+    .neu-convex {
+      background: #1a1b21;
+      box-shadow: -4px -4px 10px rgba(255, 255, 255, 0.04), 6px 6px 16px rgba(0, 0, 0, 0.60);
+    }
+    .neu-inset {
+      background: #111318;
+      box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.70), inset -2px -2px 5px rgba(255, 255, 255, 0.03);
+    }
+    .neu-button {
+      background: #1e2025;
+      box-shadow: -3px -3px 8px rgba(255, 255, 255, 0.04), 4px 4px 12px rgba(0, 0, 0, 0.55);
+      transition: all 0.15s ease-out;
+    }
+    .neu-button:active {
+      box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.7), inset -1px -1px 3px rgba(255, 255, 255, 0.03);
+      transform: scale(0.98);
+    }
+    .glow-coral {
+      box-shadow: 0 6px 20px rgba(251, 114, 94, 0.35);
+    }
+    .glow-emerald {
+      box-shadow: 0 0 12px rgba(74, 225, 118, 0.3);
+    }
+    /* Hide scrollbar for seamless mobile aesthetic */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen selection:bg-primary-container selection:text-surface pb-32">
+<!-- TOP APP BAR -->
+<header class="sticky top-0 z-40 bg-surface/90 backdrop-blur-md px-4 py-3 flex justify-between items-center w-full shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full neu-button flex items-center justify-center text-primary-container cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[22px]">arrow_back</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold tracking-tight text-on-surface flex items-center gap-2">
+          Settings
+        </h1>
+<p class="text-label-sm font-label-sm text-outline font-medium tracking-wide">System &amp; Engine Preferences</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Reset Defaults" class="w-10 h-10 rounded-full neu-button flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+</button>
+<button aria-label="Help &amp; Diagnostics" class="w-10 h-10 rounded-full neu-button flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+</button>
+</div>
+</header>
+<!-- MAIN VIEWPORT CONTAINER -->
+<main class="max-w-xl mx-auto px-4 pt-4 space-y-6">
+<!-- SEARCH BAR (Recessed Bay) -->
+<div class="relative">
+<div class="neu-inset rounded-full flex items-center px-4 py-2.5 transition-all focus-within:ring-1 focus-within:ring-primary-container/60">
+<span class="material-symbols-outlined text-outline mr-2.5 text-[20px]">search</span>
+<input class="bg-transparent border-0 focus:ring-0 p-0 text-body-md font-body-md text-on-surface placeholder:text-outline w-full focus:outline-none" placeholder="Search settings, models, or languages..." type="text"/>
+<span class="material-symbols-outlined text-outline/60 text-[18px] cursor-pointer hover:text-on-surface transition-colors">tune</span>
+</div>
+</div>
+<!-- QUICK STATUS HUD CHIP -->
+<div class="neu-convex rounded-2xl p-4 flex items-center justify-between border-l-4 border-tertiary">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-label-md font-label-md font-bold text-on-surface">Local Translation Active</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary text-label-sm font-label-sm border border-tertiary/30 glow-emerald">Zero Cloud Leak</span>
+</div>
+<p class="text-body-sm font-body-sm text-outline mt-0.5">Whisper Base &amp; IndicTrans2 running locally</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">verified</span>
+</div>
+<!-- 1. GENERAL CATEGORY -->
+<section class="space-y-2.5">
+<div class="flex items-center justify-between px-1">
+<h2 class="text-label-sm font-label-sm font-bold uppercase tracking-wider text-outline">General Preferences</h2>
+<span class="text-label-sm font-label-sm text-primary-container font-semibold">3 Configs</span>
+</div>
+<div class="neu-convex rounded-2xl overflow-hidden divide-y divide-surface-container-high/40">
+<!-- App Language -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-bright/20 transition-colors cursor-pointer group">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl neu-button flex items-center justify-center text-primary-container group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">language</span>
+</div>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">App Language</p>
+<p class="text-body-sm font-body-sm text-outline">Interface display and prompts</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-label-md font-label-md text-on-surface-variant font-medium">English (US)</span>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</div>
+</div>
+<!-- Dark Theme -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-bright/20 transition-colors">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl neu-button flex items-center justify-center text-secondary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">dark_mode</span>
+</div>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Visual Appearance</p>
+<p class="text-body-sm font-body-sm text-outline">Neumorphic Dark (OLED Black #111318)</p>
+</div>
+</div>
+<div class="neu-inset px-2.5 py-1 rounded-full text-label-sm font-label-sm text-secondary font-bold">
+            Tactile
+          </div>
+</div>
+<!-- Auto-start with video playback -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-bright/20 transition-colors">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl neu-button flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">play_circle</span>
+</div>
+<div class="pr-2">
+<p class="text-body-md font-body-md font-semibold text-on-surface">Auto-start with Video</p>
+<p class="text-body-sm font-body-sm text-outline">Triggers floating HUD on YouTube/Netflix</p>
+</div>
+</div>
+<!-- Tactile Toggle Switch -->
+<button aria-checked="true" class="w-12 h-6 rounded-full neu-inset p-0.5 flex items-center cursor-pointer transition-colors justify-end bg-surface-container-high" role="switch" type="button">
+<div class="w-5 h-5 rounded-full bg-primary-container glow-coral shadow-md transition-transform"></div>
+</button>
+</div>
+</div>
+</section>
+<!-- 2. AI & MODELS CATEGORY -->
+<section class="space-y-2.5">
+<div class="flex items-center justify-between px-1">
+<h2 class="text-label-sm font-label-sm font-bold uppercase tracking-wider text-outline">AI Speech &amp; Neural Translation</h2>
+<span class="text-label-sm font-label-sm text-secondary font-semibold">Engine Manager</span>
+</div>
+<div class="neu-convex rounded-2xl overflow-hidden divide-y divide-surface-container-high/40">
+<!-- Default Speech Model -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-bright/20 transition-colors cursor-pointer group">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl neu-button flex items-center justify-center text-primary-container group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">record_voice_over</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<p class="text-body-md font-body-md font-semibold text-on-surface">Speech Recognition</p>
+<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-surface-container text-tertiary">Active</span>
+</div>
+<p class="text-body-sm font-body-sm text-outline">Whisper Base Multi-Lingual</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-right">
+<div>
+<span class="block text-label-md font-label-md text-on-surface font-semibold">142 MB</span>
+<span class="block text-label-sm font-label-sm text-tertiary">Downloaded</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</div>
+</div>
+<!-- Translation Engine -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-bright/20 transition-colors cursor-pointer group">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl neu-button flex items-center justify-center text-secondary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">translate</span>
+</div>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Translation Engine</p>
+<p class="text-body-sm font-body-sm text-outline">IndicTrans2 Neural Core</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="neu-inset px-2.5 py-1 rounded-full text-label-sm font-label-sm text-on-surface font-semibold">
+              319 MB
+            </div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</div>
+</div>
+<!-- On-Device Only Mode -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-bright/20 transition-colors">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl neu-button flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">offline_bolt</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<p class="text-body-md font-body-md font-semibold text-on-surface">On-Device Only Mode</p>
+<span class="px-2 py-0.5 rounded-full bg-tertiary/15 text-tertiary text-label-sm font-label-sm font-bold border border-tertiary/20">
+                  100% Private
+                </span>
+</div>
+<p class="text-body-sm font-body-sm text-outline">Never transmit audio buffers to server endpoints</p>
+</div>
+</div>
+<!-- Tactile Toggle Switch (ON - Green) -->
+<button aria-checked="true" class="w-12 h-6 rounded-full neu-inset p-0.5 flex items-center cursor-pointer transition-colors justify-end bg-surface-container-high" role="switch" type="button">
+<div class="w-5 h-5 rounded-full bg-tertiary glow-emerald shadow-md transition-transform"></div>
+</button>
+</div>
+</div>
+</section>
+<!-- 3. SUBTITLES & FLOATING HUD CATEGORY -->
+<section class="space-y-2.5">
+<div class="flex items-center justify-between px-1">
+<h2 class="text-label-sm font-label-sm font-bold uppercase tracking-wider text-outline">Subtitles &amp; Floating HUD</h2>
+<span class="text-label-sm font-label-sm text-outline font-semibold">Screen 16 Style</span>
+</div>
+<div class="neu-convex rounded-2xl overflow-hidden divide-y divide-surface-container-high/40">
+<!-- Live HUD Customization Preview Card -->
+<div class="p-4 space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl neu-button flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+</div>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Floating HUD Appearance</p>
+<p class="text-body-sm font-body-sm text-outline">Interactive floating box preview</p>
+</div>
+</div>
+<button class="px-3 py-1 rounded-full neu-button text-label-md font-label-md text-primary-container font-bold hover:text-white transition-colors">
+              Edit
+            </button>
+</div>
+<!-- MINI SUBTITLE HUD PREVIEW (Direct Visual Ref from Screen 16 & 20) -->
+<div class="neu-inset rounded-xl p-3.5 bg-surface-container-lowest/80 relative overflow-hidden border border-outline-variant/30">
+<div class="flex items-center justify-between text-label-sm font-label-sm text-outline mb-2">
+<span class="flex items-center gap-1.5 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+                HUD Active (Live)
+              </span>
+<span class="tracking-widest opacity-60">DRAG PIN</span>
+</div>
+<!-- Bilingual Subtitle rendering -->
+<div class="space-y-1 text-center py-1">
+<p class="text-body-sm font-body-sm text-secondary tracking-wide">
+                これは本当にすごいですね！
+              </p>
+<p class="text-body-md font-body-md font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+                This is genuinely incredible real-time captioning!
+              </p>
+</div>
+<!-- Mini HUD Controls Anchor -->
+<div class="flex justify-center items-center gap-4 mt-2 pt-2 border-t border-surface-variant/30 text-outline text-[12px]">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">format_size</span> Medium (16px)</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">opacity</span> 80% Slate</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">border_color</span> High Contrast</span>
+</div>
+</div>
+</div>
+<!-- Max Display Lines -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-bright/20 transition-colors">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl neu-button flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">density_small</span>
+</div>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Maximum Display Lines</p>
+<p class="text-body-sm font-body-sm text-outline">Compact mode for video viewports</p>
+</div>
+</div>
+<!-- Segmented Pill Selector -->
+<div class="neu-inset p-1 rounded-full flex gap-1">
+<button class="px-2.5 py-0.5 rounded-full text-label-sm font-label-sm text-outline hover:text-white transition-colors">1</button>
+<button class="px-2.5 py-0.5 rounded-full bg-primary-container text-white text-label-sm font-label-sm font-bold glow-coral">2</button>
+<button class="px-2.5 py-0.5 rounded-full text-label-sm font-label-sm text-outline hover:text-white transition-colors">3</button>
+</div>
+</div>
+<!-- Auto-hide when silent -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-bright/20 transition-colors">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl neu-button flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">volume_off</span>
+</div>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Auto-hide when Silent</p>
+<p class="text-body-sm font-body-sm text-outline">Fade HUD when no voice stream is detected</p>
+</div>
+</div>
+<!-- Tactile Toggle Switch (ON) -->
+<button aria-checked="true" class="w-12 h-6 rounded-full neu-inset p-0.5 flex items-center cursor-pointer transition-colors justify-end bg-surface-container-high" role="switch" type="button">
+<div class="w-5 h-5 rounded-full bg-primary-container glow-coral shadow-md transition-transform"></div>
+</button>
+</div>
+</div>
+</section>
+<!-- 4. AUDIO & CAPTURE CATEGORY -->
+<section class="space-y-2.5">
+<div class="flex items-center justify-between px-1">
+<h2 class="text-label-sm font-label-sm font-bold uppercase tracking-wider text-outline">Audio &amp; Hardware Capture</h2>
+<span class="text-label-sm font-label-sm text-tertiary font-semibold">16-bit 48kHz</span>
+</div>
+<div class="neu-convex rounded-2xl overflow-hidden divide-y divide-surface-container-high/40">
+<!-- Audio capture bitrate -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-bright/20 transition-colors cursor-pointer">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl neu-button flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">graphic_eq</span>
+</div>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Capture Quality Bitrate</p>
+<p class="text-body-sm font-body-sm text-outline">Sampling stream fed to Whisper</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-label-md font-label-md text-on-surface font-semibold">High (192 kbps)</span>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</div>
+</div>
+<!-- Internal audio bypass -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-bright/20 transition-colors">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl neu-button flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">router</span>
+</div>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Internal Audio Loopback</p>
+<p class="text-body-sm font-body-sm text-outline">Bypasses microphone to capture app media purely</p>
+</div>
+</div>
+<!-- Tactile Toggle Switch (ON) -->
+<button aria-checked="true" class="w-12 h-6 rounded-full neu-inset p-0.5 flex items-center cursor-pointer transition-colors justify-end bg-surface-container-high" role="switch" type="button">
+<div class="w-5 h-5 rounded-full bg-primary-container glow-coral shadow-md transition-transform"></div>
+</button>
+</div>
+<!-- Noise suppression -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-bright/20 transition-colors cursor-pointer">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl neu-button flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">equalizer</span>
+</div>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Acoustic Noise Filter</p>
+<p class="text-body-sm font-body-sm text-outline">DeepFilterNet neural gate</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-tertiary text-label-sm font-label-sm font-bold border border-tertiary/20">
+              Aggressive (High)
+            </span>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. STORAGE & BACKUP CATEGORY -->
+<section class="space-y-2.5">
+<div class="flex items-center justify-between px-1">
+<h2 class="text-label-sm font-label-sm font-bold uppercase tracking-wider text-outline">Storage &amp; Local Memory</h2>
+<span class="text-label-sm font-label-sm text-outline font-semibold">1.25 GB Used</span>
+</div>
+<div class="neu-convex rounded-2xl p-4 space-y-4">
+<div class="grid grid-cols-2 gap-3">
+<!-- Downloaded Models Cell -->
+<div class="neu-inset p-3.5 rounded-xl">
+<div class="flex items-center justify-between text-outline mb-1">
+<span class="text-label-sm font-label-sm font-bold">MODELS</span>
+<span class="material-symbols-outlined text-[16px] text-primary-container">memory</span>
+</div>
+<p class="text-headline-sm font-headline-sm font-bold text-on-surface">1.2 GB</p>
+<p class="text-label-sm font-label-sm text-outline">3 engines installed</p>
+</div>
+<!-- Saved Transcripts Cell -->
+<div class="neu-inset p-3.5 rounded-xl">
+<div class="flex items-center justify-between text-outline mb-1">
+<span class="text-label-sm font-label-sm font-bold">TRANSCRIPTS</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">history_edu</span>
+</div>
+<p class="text-headline-sm font-headline-sm font-bold text-on-surface">48 MB</p>
+<p class="text-label-sm font-label-sm text-outline">28 session logs</p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div>
+<p class="text-body-sm font-body-sm font-semibold text-on-surface">Temporary Audio Buffers</p>
+<p class="text-label-sm font-label-sm text-outline">Automatic wipe after 24 hours</p>
+</div>
+<button class="px-4 py-2 rounded-full neu-button text-label-md font-label-md text-error hover:bg-error/10 transition-colors flex items-center gap-1.5 font-bold">
+<span class="material-symbols-outlined text-[16px]">delete_sweep</span>
+            Clear Cache
+          </button>
+</div>
+</div>
+</section>
+<!-- 6. ABOUT VERBLIVE (Screen 25 Direct Transcription) -->
+<section class="space-y-3 pt-2">
+<div class="neu-convex rounded-2xl p-5 text-center relative overflow-hidden">
+<!-- Brand Waveform Icon -->
+<div class="w-16 h-16 mx-auto rounded-2xl neu-button flex items-center justify-center text-primary-container mb-3.5 glow-coral">
+<span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1;">graphic_eq</span>
+</div>
+<h3 class="text-headline-md font-headline-md font-bold text-on-surface tracking-tight">VerbLive</h3>
+<p class="text-label-sm font-label-sm font-bold text-primary-container tracking-wider mt-0.5">v1.0.0 (BETA BUILD 428)</p>
+<p class="text-body-sm font-body-sm text-outline max-w-xs mx-auto mt-2">
+          Real-time multilingual live captions anywhere on Android. Hardware-accelerated offline neural inference.
+        </p>
+<!-- About Navigation Links -->
+<div class="mt-5 space-y-1.5 text-left border-t border-surface-container-high/60 pt-4">
+<a class="flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-bright/20 transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline text-[18px]">info</span>
+<span class="text-body-md font-body-md font-medium text-on-surface">Version Info &amp; Changelog</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-bright/20 transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline text-[18px]">code</span>
+<span class="text-body-md font-body-md font-medium text-on-surface">Open Source Licenses (ONNX &amp; Whisper)</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-bright/20 transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline text-[18px]">policy</span>
+<span class="text-body-md font-body-md font-medium text-on-surface">Privacy Policy</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-bright/20 transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline text-[18px]">description</span>
+<span class="text-body-md font-body-md font-medium text-on-surface">Terms of Use</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+<!-- BOTTOM NAVIGATION BAR (Anchored to Shared Components JSON) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 rounded-t-lg bg-surface-container shadow-[0_-4px_20px_rgba(0,0,0,0.6)] px-3 py-2 flex justify-around items-center">
+<!-- Home Tab -->
+<a class="flex flex-col items-center justify-center text-outline gap-1 hover:text-primary transition-colors duration-200 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<!-- Captions Tab -->
+<a class="flex flex-col items-center justify-center text-outline gap-1 hover:text-primary transition-colors duration-200 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-[24px]">subtitles</span>
+<span class="text-label-sm font-label-sm">Captions</span>
+</a>
+<!-- History Tab -->
+<a class="flex flex-col items-center justify-center text-outline gap-1 hover:text-primary transition-colors duration-200 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-[24px]">history</span>
+<span class="text-label-sm font-label-sm">History</span>
+</a>
+<!-- Models Tab -->
+<a class="flex flex-col items-center justify-center text-outline gap-1 hover:text-primary transition-colors duration-200 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-[24px]">memory</span>
+<span class="text-label-sm font-label-sm">Models</span>
+</a>
+<!-- Settings Tab (ACTIVE DESTINATION) -->
+<a class="flex flex-col items-center justify-center text-primary-container font-bold gap-1 hover:text-primary transition-colors duration-200 active:scale-90 transition-transform" href="#">
+<div class="px-4 py-0.5 rounded-full bg-primary-container/10 glow-coral flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">settings</span>
+</div>
+<span class="text-label-sm font-label-sm text-primary-container">Settings</span>
+</a>
+</nav>
+<!-- Interactive Toggles Micro-Script -->
+<script>
+    document.querySelectorAll('[role="switch"]').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const isChecked = toggle.getAttribute('aria-checked') === 'true';
+        toggle.setAttribute('aria-checked', (!isChecked).toString());
+        
+        const knob = toggle.querySelector('div');
+        if (isChecked) {
+          // Switch to OFF
+          toggle.classList.remove('justify-end');
+          toggle.classList.add('justify-start');
+          knob.classList.remove('bg-primary-container', 'bg-tertiary', 'glow-coral', 'glow-emerald');
+          knob.classList.add('bg-outline');
+        } else {
+          // Switch to ON
+          toggle.classList.remove('justify-start');
+          toggle.classList.add('justify-end');
+          knob.classList.remove('bg-outline');
+          knob.classList.add('bg-primary-container', 'glow-coral');
+        }
+      });
+    });
+  </script>
+</body></html>

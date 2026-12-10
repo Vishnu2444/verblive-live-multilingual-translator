@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LiveLingo - Onboarding</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#21005e",
+            "inverse-on-surface": "#2e3036",
+            "secondary-fixed-dim": "#cebdff",
+            "tertiary-fixed": "#6bff8f",
+            "surface-container-low": "#1a1b21",
+            "background": "#111318",
+            "inverse-surface": "#e2e2e9",
+            "on-secondary-fixed-variant": "#4f319c",
+            "secondary": "#cebdff",
+            "error": "#ffb4ab",
+            "primary-fixed": "#ffdad4",
+            "tertiary-fixed-dim": "#4ae176",
+            "on-tertiary": "#003915",
+            "surface-bright": "#37393f",
+            "outline-variant": "#58413e",
+            "surface-container-highest": "#33353a",
+            "secondary-container": "#4f319c",
+            "on-error-container": "#ffdad6",
+            "on-primary": "#670401",
+            "on-secondary-container": "#bea8ff",
+            "on-surface-variant": "#dfbfba",
+            "on-primary-container": "#6d0803",
+            "secondary-fixed": "#e8ddff",
+            "surface-container": "#1e2025",
+            "surface-tint": "#ffb4a8",
+            "on-surface": "#e2e2e9",
+            "on-tertiary-fixed": "#002109",
+            "surface-dim": "#111318",
+            "error-container": "#93000a",
+            "outline": "#a78a86",
+            "on-error": "#690005",
+            "inverse-primary": "#a93628",
+            "on-tertiary-fixed-variant": "#005321",
+            "on-tertiary-container": "#003d17",
+            "tertiary-container": "#00b452",
+            "primary-fixed-dim": "#ffb4a8",
+            "on-secondary": "#381385",
+            "on-primary-fixed": "#410000",
+            "surface-variant": "#33353a",
+            "on-primary-fixed-variant": "#881e13",
+            "surface-container-high": "#282a2f",
+            "tertiary": "#4ae176",
+            "primary": "#ffb4a8",
+            "surface": "#111318",
+            "primary-container": "#fb725e",
+            "on-background": "#e2e2e9",
+            "surface-container-lowest": "#0c0e13"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    
+    /* Soft Neumorphic Visual Sculpting */
+    .neu-convex {
+      background: #1a1b21;
+      box-shadow: -4px -4px 10px rgba(255, 255, 255, 0.04), 6px 6px 16px rgba(0, 0, 0, 0.60);
+    }
+    .neu-convex-soft {
+      background: #1e2025;
+      box-shadow: -3px -3px 8px rgba(255, 255, 255, 0.03), 4px 4px 12px rgba(0, 0, 0, 0.55);
+    }
+    .neu-recessed {
+      background: #0d0f13;
+      box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.70), inset -2px -2px 5px rgba(255, 255, 255, 0.03);
+    }
+    .neu-cta {
+      background: #fb725e;
+      box-shadow: 0 8px 24px rgba(251, 114, 94, 0.38), -2px -2px 6px rgba(255, 255, 255, 0.15);
+    }
+    .neu-cta:active {
+      box-shadow: inset 2px 2px 6px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(251, 114, 94, 0.25);
+      transform: scale(0.98);
+    }
+    .neu-pill-active {
+      box-shadow: 0 2px 10px rgba(251, 114, 94, 0.4);
+    }
+    .glow-coral-subtle {
+      box-shadow: 0 0 20px rgba(251, 114, 94, 0.25);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex items-center justify-center p-0 sm:p-4 select-none antialiased">
+<!-- Mobile Frame Wrapper (Simulating Android Device Dimensions) -->
+<main class="w-full max-w-[412px] h-[884px] sm:h-[844px] bg-surface flex flex-col justify-between overflow-hidden relative sm:rounded-lg sm:border sm:border-surface-variant/40 shadow-2xl">
+<!-- Ambient Background Lighting Shards -->
+<div class="absolute -top-24 -left-20 w-64 h-64 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/2 -right-24 w-72 h-72 bg-secondary-container/15 rounded-full blur-3xl pointer-events-none"></div>
+<!-- 1. Top Bar: App Anchor & Skip Action -->
+<header class="w-full pt-4 px-6 flex justify-between items-center z-10">
+<!-- App Brand Mark -->
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full neu-convex flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">graphic_eq</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">LiveLingo</span>
+</div>
+<!-- Skip Button (Tactile Convex Pill) -->
+<button class="px-4 py-1.5 rounded-full neu-convex text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all active:scale-95 duration-150">
+        Skip
+      </button>
+</header>
+<!-- 2. Interactive Central Content Canvas -->
+<section class="flex-1 flex flex-col justify-center items-center px-6 py-4 z-10 w-full">
+<!-- Hero Neumorphic Screen Mockup Card -->
+<div class="w-full max-w-[320px] aspect-[4/3.3] rounded-lg neu-convex p-4 relative flex flex-col justify-between overflow-hidden border border-white/[0.03]">
+<!-- Video Canvas Simulator with Inner Inset Frame -->
+<div class="w-full h-full rounded-DEFAULT neu-recessed relative p-3 flex flex-col justify-between overflow-hidden">
+<!-- Mock Video Player Header -->
+<div class="flex items-center justify-between w-full opacity-60">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-error/70"></span>
+<span class="w-2 h-2 rounded-full bg-outline/40"></span>
+<span class="w-2 h-2 rounded-full bg-tertiary/40"></span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-high px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+<span class="text-[9px] font-label-sm text-primary tracking-wider font-bold">STREAM</span>
+</div>
+</div>
+<!-- Central Glowing Play/Audio Centerpiece -->
+<div class="self-center flex flex-col items-center gap-2 my-auto">
+<div class="w-14 h-14 rounded-full bg-gradient-to-tr from-surface-container to-surface-container-high flex items-center justify-center neu-convex-soft glow-coral-subtle border border-primary-container/20 group cursor-pointer">
+<span class="material-symbols-outlined text-primary-container text-2xl ml-0.5" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<!-- Floating Live Subtitle Display Box (Soft Dark Slate Glass) -->
+<div class="w-full bg-[#1A1D25D9] backdrop-blur-md rounded-DEFAULT p-2.5 border border-white/5 shadow-lg relative flex flex-col gap-1">
+<!-- Floating Overlay Top Bar -->
+<div class="flex items-center justify-between pb-1 border-b border-white/5">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary-container text-xs" style="font-variation-settings: 'FILL' 1;">subtitles</span>
+<span class="text-[10px] font-label-sm text-primary-container font-bold tracking-wider">LIVE TRANSLATION</span>
+</div>
+<span class="text-[9px] font-body-sm text-outline">EN → AUTO</span>
+</div>
+<!-- Multi-tier Subtitle Text Presentation -->
+<div class="flex flex-col">
+<p class="text-[11px] font-body-sm text-[#E2E8F0]/70 truncate">"Generating real-time speech to captions..."</p>
+<p class="text-[12px] font-body-md font-bold text-white tracking-wide truncate">"Ultra-low latency multilingual translation"</p>
+</div>
+</div>
+</div>
+<!-- Floating Badge: Bilingual CC Accents Extruded from Bottom Right -->
+<div class="absolute -bottom-1 -right-1 translate-x-1 translate-y-1 bg-surface-container-high neu-convex-soft px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-primary-container/30">
+<div class="w-5 h-5 rounded-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[13px] text-primary-container" style="font-variation-settings: 'FILL' 1;">closed_caption</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-bold">Live AI</span>
+</div>
+</div>
+<!-- Textual Narrative Block -->
+<div class="mt-8 text-center px-2 flex flex-col items-center">
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">
+          Real-time Captions
+        </h1>
+<p class="mt-2.5 font-body-md text-body-md text-on-surface-variant max-w-[290px] leading-relaxed">
+          Generate live subtitles from any app, video, or audio source with ultra-low latency.
+        </p>
+</div>
+</section>
+<!-- 3. Bottom Controls: Carousel Indicators & Tactile CTA -->
+<footer class="w-full px-6 pb-8 pt-2 flex flex-col gap-6 z-10">
+<!-- Carousel Pagination Indicator (Page 1 of 3 Active) -->
+<div aria-label="Onboarding Progress" class="flex items-center justify-center gap-2" role="tablist">
+<!-- Active Dot (Pill Shape) -->
+<div class="w-7 h-2 rounded-full bg-primary-container neu-pill-active transition-all duration-300"></div>
+<!-- Inactive Dot 2 -->
+<div class="w-2 h-2 rounded-full bg-surface-variant transition-all duration-300"></div>
+<!-- Inactive Dot 3 -->
+<div class="w-2 h-2 rounded-full bg-surface-variant transition-all duration-300"></div>
+</div>
+<!-- Coral Neumorphic CTA Action Button -->
+<button class="w-full py-4 rounded-full neu-cta flex items-center justify-center gap-2 text-on-primary-container font-label-lg text-label-lg font-bold tracking-wide transition-all duration-150">
+<span>Next</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<!-- Android Safe Area Home Pill Bar -->
+<div class="w-32 h-1 bg-surface-variant/40 rounded-full mx-auto -mb-2"></div>
+</footer>
+</main>
+</body></html>

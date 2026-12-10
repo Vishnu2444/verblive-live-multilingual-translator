@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VerbLive - Subtitle Customization Studio</title>
+<!-- Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#4ae176",
+            "on-tertiary-container": "#003d17",
+            "on-tertiary-fixed-variant": "#005321",
+            "outline": "#a78a86",
+            "tertiary-container": "#00b452",
+            "on-secondary": "#381385",
+            "surface-container-lowest": "#0c0e13",
+            "on-background": "#e2e2e9",
+            "outline-variant": "#58413e",
+            "surface-tint": "#ffb4a8",
+            "on-secondary-fixed-variant": "#4f319c",
+            "secondary": "#cebdff",
+            "error": "#ffb4ab",
+            "inverse-surface": "#e2e2e9",
+            "surface": "#111318",
+            "on-secondary-container": "#bea8ff",
+            "on-error-container": "#ffdad6",
+            "primary-container": "#fb725e",
+            "on-secondary-fixed": "#21005e",
+            "on-surface-variant": "#dfbfba",
+            "inverse-primary": "#a93628",
+            "primary-fixed-dim": "#ffb4a8",
+            "secondary-container": "#4f319c",
+            "on-surface": "#e2e2e9",
+            "surface-container": "#1e2025",
+            "background": "#111318",
+            "on-tertiary": "#003915",
+            "on-primary-container": "#6d0803",
+            "secondary-fixed-dim": "#cebdff",
+            "on-tertiary-fixed": "#002109",
+            "tertiary-fixed": "#6bff8f",
+            "tertiary-fixed-dim": "#4ae176",
+            "surface-bright": "#37393f",
+            "surface-container-low": "#1a1b21",
+            "on-primary-fixed": "#410000",
+            "on-primary": "#670401",
+            "surface-variant": "#33353a",
+            "primary": "#ffb4a8",
+            "primary-fixed": "#ffdad4",
+            "surface-container-highest": "#33353a",
+            "on-error": "#690005",
+            "secondary-fixed": "#e8ddff",
+            "surface-dim": "#111318",
+            "error-container": "#93000a",
+            "on-primary-fixed-variant": "#881e13",
+            "inverse-on-surface": "#2e3036",
+            "surface-container-high": "#282a2f"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    
+    /* Tactile Neumorphic Raised Shadows */
+    .neu-raised {
+      background: #1e2025;
+      box-shadow: -4px -4px 10px rgba(255, 255, 255, 0.035), 6px 6px 16px rgba(0, 0, 0, 0.65);
+    }
+    
+    .neu-raised-sm {
+      background: #1e2025;
+      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.03), 4px 4px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Tactile Neumorphic Inset Bay */
+    .neu-inset {
+      background: #111318;
+      box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.75), inset -2px -2px 5px rgba(255, 255, 255, 0.03);
+    }
+
+    /* Coral Luminescent Glow */
+    .glow-coral {
+      box-shadow: 0 8px 24px rgba(251, 114, 94, 0.38);
+    }
+
+    /* Custom range input styling */
+    input[type=range] {
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 22px;
+      width: 22px;
+      border-radius: 50%;
+      background: #fb725e;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(251, 114, 94, 0.6);
+      margin-top: -8px;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 6px;
+      cursor: pointer;
+      border-radius: 9999px;
+      background: #111318;
+      box-shadow: inset 1px 1px 3px rgba(0,0,0,0.8);
+    }
+
+    /* Subtitle Text Shadow Outline Effect */
+    .subtitle-outline {
+      text-shadow: -1.5px -1.5px 0 #000, 1.5px -1.5px 0 #000, -1.5px 1.5px 0 #000, 1.5px 1.5px 0 #000, 0 2px 4px rgba(0,0,0,0.9);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex justify-center selection:bg-primary-container selection:text-white antialiased">
+<!-- Mobile Viewport Canvas Container -->
+<main class="w-full max-w-[430px] min-h-screen bg-surface flex flex-col relative pb-32">
+<!-- Android System Status Bar Simulation -->
+<header class="w-full px-6 pt-3 pb-1 flex justify-between items-center text-on-surface-variant font-label-md text-label-md select-none">
+<span class="font-headline-sm text-label-md tracking-tight text-on-surface">10:24</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px]" data-icon="graphic_eq">graphic_eq</span>
+<span class="material-symbols-outlined text-[15px]" data-icon="wifi">wifi</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="battery_full">battery_full</span>
+</div>
+</header>
+<!-- Top App Navigation Bar (Screen 16 Header) -->
+<section class="flex justify-between items-center w-full px-4 py-3 bg-surface shadow-[0_4px_20px_rgba(0,0,0,0.5)] z-20">
+<button aria-label="Go Back" class="w-10 h-10 rounded-full neu-raised-sm flex items-center justify-center text-on-surface active:scale-95 transition-transform" id="backBtn">
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="text-headline-sm font-headline-sm font-bold text-on-surface tracking-tight">Subtitle Customization</h1>
+<span class="text-label-sm font-label-sm text-outline tracking-wider uppercase">Studio Engine</span>
+</div>
+<button class="px-3 py-1.5 rounded-full neu-raised-sm flex items-center gap-1 text-primary-container font-label-md text-label-md active:scale-95 transition-transform" id="resetBtn">
+<span class="material-symbols-outlined text-[14px]" data-icon="restart_alt">restart_alt</span>
+<span>Reset</span>
+</button>
+</section>
+<!-- Scrollable Content Canvas -->
+<div class="px-4 py-4 flex flex-col gap-5 flex-1 overflow-y-auto">
+<!-- INTERACTIVE LIVE PREVIEW CANVAS (Screen 16 Focal Point) -->
+<section class="flex flex-col gap-2">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-lg text-label-lg text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary-container" data-icon="visibility">visibility</span>
+            Live Video Overlay Preview
+          </span>
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-1 bg-surface-container-low px-2 py-0.5 rounded-full border border-tertiary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+            Real-time Feed
+          </span>
+</div>
+<!-- Video Simulation Card with Dual Neumorphic Depth -->
+<div class="relative w-full h-56 rounded-lg overflow-hidden neu-raised p-1 flex items-center justify-center group">
+<!-- Background Scene Simulation (Cinematic Anime Still) -->
+<div class="w-full h-full rounded-[1.6rem] relative overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover object-center filter brightness-[0.78] contrast-105" data-alt="A cinematic dramatic anime scene frame featuring a thoughtful character looking at twilight evening clouds and soft neon city lights. The composition is deep slate blue and dark aesthetic tones with subtle warm rim lighting designed as a realistic video backdrop for multilingual subtitle testing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbTSQSgj83PLH7WjEhX_UBqsAvEO7ouueNGIXKg7sib6oA0WdJH-T6a3XGVJCnFnrZgfWTG6bpiE4OZCsFEfojGUwJ8rtR_oK6MkrgBpiEVUjbe_buzfaUPljG5VRUjAkZQgQGZwetIJITTH11h_6YyNCRX90we3YUAb0z2XKvC54Wm4rPRSfAN9QCPrJvSIxwJnOovS1a91Sb47QI1dA-KbKbPpNhkNxnkw37HWw"/>
+<!-- Atmospheric Gradient Vignette -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-black/40 pointer-events-none"></div>
+<!-- Video Player Controls Overlay Simulation -->
+<div class="absolute top-3 left-3 flex items-center gap-2 bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-full text-label-sm font-label-sm text-on-surface">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>1080p • Ep. 14</span>
+</div>
+<div class="absolute top-3 right-3 flex items-center gap-2">
+<span class="w-7 h-7 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[16px]" data-icon="fullscreen">fullscreen</span>
+</span>
+</div>
+<!-- THE FLOATING SUBTITLE PREVIEW CARD (Target of Real-Time Micro-interactions) -->
+<div class="absolute inset-x-3 bottom-4 flex justify-center items-end pointer-events-none transition-all duration-300" id="previewContainer">
+<div class="px-4 py-2.5 rounded-2xl max-w-[92%] transition-all duration-200 text-center backdrop-blur-md shadow-2xl border border-white/5" id="subtitleCard" style="background-color: rgba(26, 29, 37, 0.80);">
+<!-- Source Text -->
+<p class="font-body-md text-body-md font-medium text-[#E2E8F0] tracking-normal leading-tight subtitle-outline" id="previewSourceText">
+                  This is a subtitle preview.
+                </p>
+<!-- Translated Target Text -->
+<p class="font-headline-sm text-headline-sm font-bold tracking-tight text-[#FDE047] leading-snug mt-0.5 subtitle-outline" id="previewTargetText">
+                  இது ஒரு முன்னோட்டம்.
+                </p>
+</div>
+</div>
+<!-- Overlay Drag Indicator Grip Pill -->
+<div class="absolute bottom-1 inset-x-0 flex justify-center pointer-events-none opacity-40">
+<span class="w-10 h-1 rounded-full bg-white/40"></span>
+</div>
+</div>
+</div>
+</section>
+<!-- CUSTOMIZATION CONTROLS PANEL (Soft Dark Neumorphic Sliders & Bays) -->
+<!-- 1. Text Size Control -->
+<section class="neu-raised rounded-DEFAULT p-4 flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<label class="font-label-lg text-label-lg font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="format_size">format_size</span>
+            Text Size
+          </label>
+<span class="font-label-md text-label-md text-primary-container bg-surface-container-lowest px-2.5 py-0.5 rounded-full font-bold neu-inset" id="textSizeDisplay">
+            20sp
+          </span>
+</div>
+<div class="flex items-center gap-3 pt-1">
+<span class="text-body-sm font-body-sm font-bold text-outline">A</span>
+<div class="relative flex-1 flex items-center">
+<input class="w-full z-10" id="textSizeSlider" max="28" min="14" type="range" value="20"/>
+</div>
+<span class="text-headline-md font-headline-md font-bold text-on-surface">A</span>
+</div>
+</section>
+<!-- 2. Text Color Palette Selection -->
+<section class="neu-raised rounded-DEFAULT p-4 flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<label class="font-label-lg text-label-lg font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="palette">palette</span>
+            Text Color Accent
+          </label>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider" id="colorNameDisplay">
+            Warm Gold
+          </span>
+</div>
+<!-- Inset Tray containing Tactile Color Chips -->
+<div class="neu-inset rounded-full p-1.5 flex justify-between items-center">
+<!-- Gold (#FDE047 - Default Active) -->
+<button aria-label="Gold Color" class="color-pill w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 ring-2 ring-primary-container scale-105" data-color="#FDE047" data-name="Warm Gold" style="background-color: #FDE047;">
+<span class="material-symbols-outlined text-black font-bold text-[18px]" data-icon="check">check</span>
+</button>
+<!-- White (#FFFFFF) -->
+<button aria-label="White Color" class="color-pill w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200" data-color="#FFFFFF" data-name="Pure White" style="background-color: #FFFFFF;">
+<span class="material-symbols-outlined text-black font-bold text-[18px] hidden" data-icon="check">check</span>
+</button>
+<!-- Cyan (#38BDF8) -->
+<button aria-label="Cyan Color" class="color-pill w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200" data-color="#38BDF8" data-name="Electric Cyan" style="background-color: #38BDF8;">
+<span class="material-symbols-outlined text-black font-bold text-[18px] hidden" data-icon="check">check</span>
+</button>
+<!-- Coral (#FB725E) -->
+<button aria-label="Coral Color" class="color-pill w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200" data-color="#FB725E" data-name="Live Coral" style="background-color: #FB725E;">
+<span class="material-symbols-outlined text-white font-bold text-[18px] hidden" data-icon="check">check</span>
+</button>
+<!-- Lime (#4ADE80) -->
+<button aria-label="Lime Color" class="color-pill w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200" data-color="#4ADE80" data-name="Acoustic Lime" style="background-color: #4ADE80;">
+<span class="material-symbols-outlined text-black font-bold text-[18px] hidden" data-icon="check">check</span>
+</button>
+</div>
+</section>
+<!-- 3. Background Opacity & Tint -->
+<section class="neu-raised rounded-DEFAULT p-4 flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<label class="font-label-lg text-label-lg font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="opacity">opacity</span>
+            Background Opacity
+          </label>
+<span class="font-label-md text-label-md text-primary-container bg-surface-container-lowest px-2.5 py-0.5 rounded-full font-bold neu-inset" id="opacityDisplay">
+            80%
+          </span>
+</div>
+<div class="flex items-center gap-3 pt-1">
+<span class="material-symbols-outlined text-[16px] text-outline" data-icon="contrast">contrast</span>
+<div class="relative flex-1 flex items-center">
+<input class="w-full z-10" id="opacitySlider" max="100" min="0" type="range" value="80"/>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface" data-icon="tonality">tonality</span>
+</div>
+</section>
+<!-- 4. Neumorphic Dual Toggles (Outline & Background Pill) -->
+<section class="grid grid-cols-1 gap-3">
+<!-- Toggle 1: Black Outline / Stroke -->
+<div class="neu-raised rounded-DEFAULT p-4 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="border_color">border_color</span>
+              High-Contrast Stroke
+            </span>
+<span class="font-body-sm text-body-sm text-outline">Sharp black text boundary outline</span>
+</div>
+<!-- Neumorphic Toggle Switch -->
+<button aria-pressed="true" class="w-14 h-8 rounded-full neu-inset p-1 relative flex items-center transition-colors duration-200" id="toggleStroke">
+<span class="w-6 h-6 rounded-full bg-primary-container glow-coral shadow-md transform translate-x-6 transition-transform duration-200 flex items-center justify-center" id="strokeKnob">
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+</span>
+</button>
+</div>
+<!-- Toggle 2: Dark Background Pill -->
+<div class="neu-raised rounded-DEFAULT p-4 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="layers">layers</span>
+              Dark Background Pod
+            </span>
+<span class="font-body-sm text-body-sm text-outline">Frosted acoustic pill container</span>
+</div>
+<!-- Neumorphic Toggle Switch -->
+<button aria-pressed="true" class="w-14 h-8 rounded-full neu-inset p-1 relative flex items-center transition-colors duration-200" id="toggleBg">
+<span class="w-6 h-6 rounded-full bg-primary-container glow-coral shadow-md transform translate-x-6 transition-transform duration-200 flex items-center justify-center" id="bgKnob">
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+</span>
+</button>
+</div>
+</section>
+<!-- 5. Subtitle Alignment Selector (Segmented Recessed Tray) -->
+<section class="neu-raised rounded-DEFAULT p-4 flex flex-col gap-3">
+<label class="font-label-lg text-label-lg font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="format_align_center">format_align_center</span>
+          Text Alignment
+        </label>
+<div class="neu-inset rounded-full p-1 grid grid-cols-3 gap-1">
+<button class="align-opt py-2 rounded-full font-label-md text-label-md text-outline hover:text-white transition-all flex items-center justify-center gap-1" data-align="left">
+<span class="material-symbols-outlined text-[16px]" data-icon="format_align_left">format_align_left</span>
+            Left
+          </button>
+<button class="align-opt py-2 rounded-full font-label-md text-label-md bg-surface-container text-primary-container neu-raised-sm font-bold transition-all flex items-center justify-center gap-1" data-align="center">
+<span class="material-symbols-outlined text-[16px]" data-icon="format_align_center">format_align_center</span>
+            Center
+          </button>
+<button class="align-opt py-2 rounded-full font-label-md text-label-md text-outline hover:text-white transition-all flex items-center justify-center gap-1" data-align="right">
+<span class="material-symbols-outlined text-[16px]" data-icon="format_align_right">format_align_right</span>
+            Right
+          </button>
+</div>
+</section>
+<!-- 6. Vertical Positioning Selector -->
+<section class="neu-raised rounded-DEFAULT p-4 flex flex-col gap-3">
+<label class="font-label-lg text-label-lg font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="vertical_align_bottom">vertical_align_bottom</span>
+          Vertical Position On Screen
+        </label>
+<div class="neu-inset rounded-full p-1 grid grid-cols-3 gap-1">
+<button class="pos-opt py-2 rounded-full font-label-md text-label-md text-outline hover:text-white transition-all flex items-center justify-center gap-1" data-pos="top">
+<span class="material-symbols-outlined text-[16px]" data-icon="vertical_align_top">vertical_align_top</span>
+            Top
+          </button>
+<button class="pos-opt py-2 rounded-full font-label-md text-label-md text-outline hover:text-white transition-all flex items-center justify-center gap-1" data-pos="center">
+<span class="material-symbols-outlined text-[16px]" data-icon="vertical_align_center">vertical_align_center</span>
+            Center
+          </button>
+<button class="pos-opt py-2 rounded-full font-label-md text-label-md bg-surface-container text-primary-container neu-raised-sm font-bold transition-all flex items-center justify-center gap-1" data-pos="bottom">
+<span class="material-symbols-outlined text-[16px]" data-icon="vertical_align_bottom">vertical_align_bottom</span>
+            Bottom
+          </button>
+</div>
+</section>
+</div>
+<!-- BOTTOM FLOATING ACTION DOCK (Task Completion / Save Bar) -->
+<div class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto p-4 bg-gradient-to-t from-surface via-surface/95 to-transparent backdrop-blur-md z-30 flex flex-col gap-2">
+<!-- Primary Save CTA -->
+<button class="w-full py-4 rounded-full bg-primary-container text-white font-headline-sm text-headline-sm font-bold glow-coral active:scale-95 transition-all flex items-center justify-center gap-2" id="saveBtn">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle">check_circle</span>
+<span>Save Preferences</span>
+</button>
+<!-- Secondary Test in Overlay Button -->
+<button class="w-full py-2.5 rounded-full neu-raised-sm text-on-surface font-label-lg text-label-lg active:scale-95 transition-transform flex items-center justify-center gap-2" id="testOverlayBtn">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="picture_in_picture_alt">picture_in_picture_alt</span>
+<span>Test in Overlay Mode</span>
+</button>
+</div>
+<!-- Feedback Toast Notification Container -->
+<div class="fixed top-14 inset-x-6 max-w-[380px] mx-auto neu-raised border border-primary-container/30 py-3 px-4 rounded-full flex items-center gap-3 pointer-events-none opacity-0 -translate-y-4 transition-all duration-300 z-50" id="toastNotification">
+<span class="material-symbols-outlined text-primary-container" data-icon="check">check</span>
+<span class="font-body-sm text-body-sm font-medium text-white" id="toastMsg">Subtitle preferences saved successfully!</span>
+</div>
+</main>
+<!-- Interactive Logic Engine -->
+<script>
+    // State Model
+    const state = {
+      textSize: 20,
+      textColor: '#FDE047',
+      colorName: 'Warm Gold',
+      opacity: 80,
+      stroke: true,
+      hasBgPod: true,
+      align: 'center',
+      position: 'bottom'
+    };
+
+    // DOM References
+    const previewContainer = document.getElementById('previewContainer');
+    const subtitleCard = document.getElementById('subtitleCard');
+    const previewTargetText = document.getElementById('previewTargetText');
+    const previewSourceText = document.getElementById('previewSourceText');
+
+    const textSizeSlider = document.getElementById('textSizeSlider');
+    const textSizeDisplay = document.getElementById('textSizeDisplay');
+    const opacitySlider = document.getElementById('opacitySlider');
+    const opacityDisplay = document.getElementById('opacityDisplay');
+    const colorNameDisplay = document.getElementById('colorNameDisplay');
+
+    const toggleStroke = document.getElementById('toggleStroke');
+    const strokeKnob = document.getElementById('strokeKnob');
+    const toggleBg = document.getElementById('toggleBg');
+    const bgKnob = document.getElementById('bgKnob');
+
+    const colorPills = document.querySelectorAll('.color-pill');
+    const alignOpts = document.querySelectorAll('.align-opt');
+    const posOpts = document.querySelectorAll('.pos-opt');
+
+    const saveBtn = document.getElementById('saveBtn');
+    const testOverlayBtn = document.getElementById('testOverlayBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const toast = document.getElementById('toastNotification');
+    const toastMsg = document.getElementById('toastMsg');
+
+    // Show dynamic toast
+    function triggerToast(message) {
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', '-translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-4');
+      }, 2200);
+    }
+
+    // Update Subtitle Preview Node
+    function renderPreview() {
+      // 1. Text Size
+      previewTargetText.style.fontSize = `${state.textSize}px`;
+      previewTargetText.style.lineHeight = `${state.textSize * 1.3}px`;
+      previewSourceText.style.fontSize = `${Math.max(12, state.textSize - 5)}px`;
+      previewSourceText.style.lineHeight = `${Math.max(16, (state.textSize - 5) * 1.25)}px`;
+
+      // 2. Text Color
+      previewTargetText.style.color = state.textColor;
+
+      // 3. Stroke / Text Shadow
+      if (state.stroke) {
+        previewTargetText.classList.add('subtitle-outline');
+        previewSourceText.classList.add('subtitle-outline');
+      } else {
+        previewTargetText.classList.remove('subtitle-outline');
+        previewSourceText.classList.remove('subtitle-outline');
+      }
+
+      // 4. Background Container and Opacity
+      if (state.hasBgPod) {
+        subtitleCard.style.backgroundColor = `rgba(26, 29, 37, ${state.opacity / 100})`;
+        subtitleCard.classList.remove('bg-transparent');
+      } else {
+        subtitleCard.style.backgroundColor = 'transparent';
+      }
+
+      // 5. Alignment
+      subtitleCard.style.textAlign = state.align;
+      if (state.align === 'left') {
+        subtitleCard.classList.remove('text-center', 'text-right');
+        subtitleCard.classList.add('text-left');
+      } else if (state.align === 'right') {
+        subtitleCard.classList.remove('text-center', 'text-left');
+        subtitleCard.classList.add('text-right');
+      } else {
+        subtitleCard.classList.remove('text-left', 'text-right');
+        subtitleCard.classList.add('text-center');
+      }
+
+      // 6. Vertical Positioning
+      previewContainer.classList.remove('top-3', 'bottom-4', 'items-start', 'items-center', 'items-end');
+      if (state.position === 'top') {
+        previewContainer.style.top = '12px';
+        previewContainer.style.bottom = 'auto';
+      } else if (state.position === 'center') {
+        previewContainer.style.top = '35%';
+        previewContainer.style.bottom = 'auto';
+      } else {
+        previewContainer.style.top = 'auto';
+        previewContainer.style.bottom = '16px';
+      }
+    }
+
+    // Text Size Slider Listener
+    textSizeSlider.addEventListener('input', (e) => {
+      state.textSize = Number(e.target.value);
+      textSizeDisplay.textContent = `${state.textSize}sp`;
+      renderPreview();
+    });
+
+    // Opacity Slider Listener
+    opacitySlider.addEventListener('input', (e) => {
+      state.opacity = Number(e.target.value);
+      opacityDisplay.textContent = `${state.opacity}%`;
+      renderPreview();
+    });
+
+    // Color Selector Listener
+    colorPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        colorPills.forEach(p => {
+          p.classList.remove('ring-2', 'ring-primary-container', 'scale-105');
+          const checkIcon = p.querySelector('.material-symbols-outlined');
+          if (checkIcon) checkIcon.classList.add('hidden');
+        });
+
+        pill.classList.add('ring-2', 'ring-primary-container', 'scale-105');
+        const activeCheck = pill.querySelector('.material-symbols-outlined');
+        if (activeCheck) activeCheck.classList.remove('hidden');
+
+        state.textColor = pill.dataset.color;
+        state.colorName = pill.dataset.name;
+        colorNameDisplay.textContent = state.colorName;
+        renderPreview();
+      });
+    });
+
+    // Stroke Toggle Listener
+    toggleStroke.addEventListener('click', () => {
+      state.stroke = !state.stroke;
+      if (state.stroke) {
+        strokeKnob.classList.add('translate-x-6');
+        strokeKnob.classList.remove('translate-x-0', 'bg-zinc-500');
+        strokeKnob.classList.add('bg-primary-container', 'glow-coral');
+      } else {
+        strokeKnob.classList.remove('translate-x-6', 'bg-primary-container', 'glow-coral');
+        strokeKnob.classList.add('translate-x-0', 'bg-zinc-500');
+      }
+      renderPreview();
+    });
+
+    // Background Pod Toggle Listener
+    toggleBg.addEventListener('click', () => {
+      state.hasBgPod = !state.hasBgPod;
+      if (state.hasBgPod) {
+        bgKnob.classList.add('translate-x-6');
+        bgKnob.classList.remove('translate-x-0', 'bg-zinc-500');
+        bgKnob.classList.add('bg-primary-container', 'glow-coral');
+      } else {
+        bgKnob.classList.remove('translate-x-6', 'bg-primary-container', 'glow-coral');
+        bgKnob.classList.add('translate-x-0', 'bg-zinc-500');
+      }
+      renderPreview();
+    });
+
+    // Alignment Options Listener
+    alignOpts.forEach(btn => {
+      btn.addEventListener('click', () => {
+        alignOpts.forEach(b => {
+          b.classList.remove('bg-surface-container', 'text-primary-container', 'neu-raised-sm', 'font-bold');
+          b.classList.add('text-outline');
+        });
+        btn.classList.add('bg-surface-container', 'text-primary-container', 'neu-raised-sm', 'font-bold');
+        btn.classList.remove('text-outline');
+        state.align = btn.dataset.align;
+        renderPreview();
+      });
+    });
+
+    // Vertical Position Options Listener
+    posOpts.forEach(btn => {
+      btn.addEventListener('click', () => {
+        posOpts.forEach(b => {
+          b.classList.remove('bg-surface-container', 'text-primary-container', 'neu-raised-sm', 'font-bold');
+          b.classList.add('text-outline');
+        });
+        btn.classList.add('bg-surface-container', 'text-primary-container', 'neu-raised-sm', 'font-bold');
+        btn.classList.remove('text-outline');
+        state.position = btn.dataset.pos;
+        renderPreview();
+      });
+    });
+
+    // Reset Action
+    resetBtn.addEventListener('click', () => {
+      state.textSize = 20;
+      state.textColor = '#FDE047';
+      state.colorName = 'Warm Gold';
+      state.opacity = 80;
+      state.stroke = true;
+      state.hasBgPod = true;
+      state.align = 'center';
+      state.position = 'bottom';
+
+      textSizeSlider.value = 20;
+      textSizeDisplay.textContent = '20sp';
+      opacitySlider.value = 80;
+      opacityDisplay.textContent = '80%';
+      colorNameDisplay.textContent = 'Warm Gold';
+
+      // Reset color pills
+      colorPills.forEach((p, idx) => {
+        if (idx === 0) {
+          p.classList.add('ring-2', 'ring-primary-container', 'scale-105');
+          p.querySelector('.material-symbols-outlined')?.classList.remove('hidden');
+        } else {
+          p.classList.remove('ring-2', 'ring-primary-container', 'scale-105');
+          p.querySelector('.material-symbols-outlined')?.classList.add('hidden');
+        }
+      });
+
+      // Reset knobs
+      strokeKnob.className = 'w-6 h-6 rounded-full bg-primary-container glow-coral shadow-md transform translate-x-6 transition-transform duration-200 flex items-center justify-center';
+      bgKnob.className = 'w-6 h-6 rounded-full bg-primary-container glow-coral shadow-md transform translate-x-6 transition-transform duration-200 flex items-center justify-center';
+
+      // Reset segments
+      alignOpts[1].click();
+      posOpts[2].click();
+
+      renderPreview();
+      triggerToast('Reset to default studio typography');
+    });
+
+    // Save Action
+    saveBtn.addEventListener('click', () => {
+      triggerToast('Saved! Subtitle styles applied to Live Captioning');
+    });
+
+    // Test in Overlay Button
+    testOverlayBtn.addEventListener('click', () => {
+      triggerToast('Floating overlay simulation launched');
+    });
+
+    // Initial Render
+    renderPreview();
+  </script>
+</body></html>

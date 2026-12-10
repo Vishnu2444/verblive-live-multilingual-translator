@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Welcome to LiveLingo</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#21005e",
+            "inverse-on-surface": "#2e3036",
+            "secondary-fixed-dim": "#cebdff",
+            "tertiary-fixed": "#6bff8f",
+            "surface-container-low": "#1a1b21",
+            "background": "#111318",
+            "inverse-surface": "#e2e2e9",
+            "on-secondary-fixed-variant": "#4f319c",
+            "secondary": "#cebdff",
+            "error": "#ffb4ab",
+            "primary-fixed": "#ffdad4",
+            "tertiary-fixed-dim": "#4ae176",
+            "on-tertiary": "#003915",
+            "surface-bright": "#37393f",
+            "outline-variant": "#58413e",
+            "surface-container-highest": "#33353a",
+            "secondary-container": "#4f319c",
+            "on-error-container": "#ffdad6",
+            "on-primary": "#670401",
+            "on-secondary-container": "#bea8ff",
+            "on-surface-variant": "#dfbfba",
+            "on-primary-container": "#6d0803",
+            "secondary-fixed": "#e8ddff",
+            "surface-container": "#1e2025",
+            "surface-tint": "#ffb4a8",
+            "on-surface": "#e2e2e9",
+            "on-tertiary-fixed": "#002109",
+            "surface-dim": "#111318",
+            "error-container": "#93000a",
+            "outline": "#a78a86",
+            "on-error": "#690005",
+            "inverse-primary": "#a93628",
+            "on-tertiary-fixed-variant": "#005321",
+            "on-tertiary-container": "#003d17",
+            "tertiary-container": "#00b452",
+            "primary-fixed-dim": "#ffb4a8",
+            "on-secondary": "#381385",
+            "on-primary-fixed": "#410000",
+            "surface-variant": "#33353a",
+            "on-primary-fixed-variant": "#881e13",
+            "surface-container-high": "#282a2f",
+            "tertiary": "#4ae176",
+            "primary": "#ffb4a8",
+            "surface": "#111318",
+            "primary-container": "#fb725e",
+            "on-background": "#e2e2e9",
+            "surface-container-lowest": "#0c0e13"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 1;
+      display: inline-block;
+      text-transform: none;
+      letter-spacing: normal;
+      word-wrap: normal;
+      white-space: nowrap;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Soft Neumorphic Tokens */
+    .neu-convex {
+      background: #1e2025;
+      box-shadow: -4px -4px 12px rgba(255, 255, 255, 0.04), 6px 6px 18px rgba(0, 0, 0, 0.65);
+    }
+    .neu-recessed {
+      background: #111318;
+      box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.75), inset -2px -2px 5px rgba(255, 255, 255, 0.03);
+    }
+    .coral-glow {
+      box-shadow: 0 8px 24px rgba(251, 114, 94, 0.35);
+    }
+    .coral-glow-subtle {
+      box-shadow: 0 4px 16px rgba(251, 114, 94, 0.20);
+    }
+    
+    /* Subtle equalizer pulse animation */
+    @keyframes eq-pulse {
+      0%, 100% { height: 12px; }
+      50% { height: 28px; }
+    }
+    .eq-bar-1 { animation: eq-pulse 1.2s ease-in-out infinite; }
+    .eq-bar-2 { animation: eq-pulse 0.9s ease-in-out infinite 0.2s; }
+    .eq-bar-3 { animation: eq-pulse 1.4s ease-in-out infinite 0.4s; }
+    .eq-bar-4 { animation: eq-pulse 1.0s ease-in-out infinite 0.1s; }
+    .eq-bar-5 { animation: eq-pulse 1.3s ease-in-out infinite 0.3s; }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex justify-center items-center p-0 sm:p-6 antialiased select-none selection:bg-primary-container selection:text-white">
+<!-- Mobile Device Shell Frame -->
+<div class="relative w-full max-w-[420px] h-[884px] sm:h-[860px] bg-background sm:rounded-xl overflow-hidden flex flex-col justify-between shadow-[0_20px_60px_rgba(0,0,0,0.85)] border border-surface-container-high/40">
+<!-- Top Status Bar & Action Row (Screen 2: Welcome Intent) -->
+<header class="pt-3 px-6 pb-2 z-20 flex flex-col">
+<!-- Android System Status Bar Icons -->
+<div class="flex justify-between items-center text-outline text-label-sm font-label-sm py-1 mb-2">
+<span class="font-bold tracking-tight text-on-surface font-body-sm text-body-sm">9:41</span>
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-[16px]">network_wifi</span>
+<span class="material-symbols-outlined text-[16px]">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[16px]">battery_full</span>
+</div>
+</div>
+<!-- Linear / Welcome Navigation Row with Skip Anchor -->
+<div class="flex justify-between items-center h-10">
+<!-- Discreet Audio Graphic Indicator -->
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full neu-recessed border border-white/5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-ping"></span>
+<span class="text-label-sm font-label-sm text-outline uppercase tracking-wider">AI Voice Engine</span>
+</div>
+<!-- Skip Button -->
+<a class="px-3.5 py-1.5 rounded-full neu-convex text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors duration-150 active:scale-95" href="#home">
+          Skip
+        </a>
+</div>
+</header>
+<!-- Main Content Canvas (Welcome Screen Body) -->
+<main class="flex-1 flex flex-col items-center justify-between px-6 pt-2 pb-6 z-10 overflow-y-auto">
+<!-- Brand Identity Section -->
+<div class="flex flex-col items-center text-center mt-2">
+<!-- Tactile Soundwave Extrusion Circle -->
+<div class="w-20 h-20 rounded-full neu-convex flex items-center justify-center mb-4 relative p-1">
+<div class="w-full h-full rounded-full neu-recessed flex items-center justify-center gap-1 overflow-hidden">
+<span class="w-1 bg-primary-container rounded-full eq-bar-1"></span>
+<span class="w-1 bg-primary-container rounded-full eq-bar-2"></span>
+<span class="w-1.5 bg-primary-container rounded-full eq-bar-3"></span>
+<span class="w-1 bg-primary-container rounded-full eq-bar-4"></span>
+<span class="w-1 bg-primary-container rounded-full eq-bar-5"></span>
+</div>
+<!-- Corner Soft Accent Ring -->
+<div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-surface-container flex items-center justify-center border border-white/10 shadow-md">
+<span class="material-symbols-outlined text-primary-container text-[14px]">translate</span>
+</div>
+</div>
+<!-- Brand Name with Style Anchor from JSON Blueprint -->
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary-container text-headline-sm" data-icon="graphic_eq">graphic_eq</span>
+<span class="text-headline-md font-headline-lg font-bold tracking-tight text-on-surface">LiveLingo</span>
+</div>
+<h1 class="text-display-lg font-display-lg text-on-surface font-extrabold tracking-tight mt-1 mb-2">
+          Welcome to LiveLingo
+        </h1>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-[300px] leading-relaxed">
+          Get real-time subtitles and translations for any video, movie or audio.
+        </p>
+</div>
+<!-- Illustrated Hero Card: Neumorphic Floating Video Player Preview -->
+<div class="w-full my-4 relative">
+<!-- Ambient Back Glow -->
+<div class="absolute -inset-2 bg-primary-container/10 rounded-lg blur-xl opacity-60"></div>
+<!-- Raised Tactile Video Surface Container -->
+<div class="relative w-full rounded-DEFAULT p-3.5 neu-convex border border-white/[0.04] transition-all">
+<!-- Mock Video Viewport -->
+<div class="relative w-full h-44 rounded-DEFAULT overflow-hidden bg-surface-container-lowest flex flex-col justify-between p-3 shadow-inner">
+<!-- Simulated Video Content Background -->
+<div class="absolute inset-0 bg-cover bg-center opacity-70" data-alt="A vivid cinematic anime scene depicting a character overlooking a neon futuristic Tokyo skyline at dusk with deep atmospheric lighting in dark blues and vibrant warm amber glows, designed specifically for dark UI video playback with soft cinematic depth of field." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDn474W3HkPZQRTKWOL6NY03FcSFTJKoWnxWufvAQRTGuQJzRJ_XIgHMNqw9ZLl-HqYv00CsXmHx4VvuHXk6sgiX1GX51NXyKJo6yz88Kkg2fbOT2G8MPJUHcSNAIcvB7s4zBbMkIBOUS1KIhS2nqB4qBpchnTOMw4PsfyI-8pKXN6FsOCtUrXSxN6ECSxwGDDUg_BxsFTpeWBKWSlqnU7HFGj-AGM4AntnOK5dfNc')">
+</div>
+<!-- Dark Translucent Overlay Filter -->
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-surface-dim/40 to-black/60"></div>
+<!-- Video Player Header Controls -->
+<div class="relative z-10 flex items-center justify-between">
+<div class="flex items-center gap-2 bg-surface-dim/80 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="text-label-sm font-label-sm text-on-surface font-semibold">Streaming Anime Ep. 12</span>
+</div>
+<div class="w-7 h-7 rounded-full bg-surface-container/70 backdrop-blur-md flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[16px]">cast</span>
+</div>
+</div>
+<!-- Floating Subtitle Overlay Component (M3 Glass + Dual Language Text) -->
+<div class="relative z-10 w-full mb-1">
+<div class="rounded-xl bg-surface-container-low/90 backdrop-blur-md p-3 border border-white/10 neu-convex shadow-2xl flex flex-col gap-1 items-center text-center">
+<!-- Anchor Grip bar for overlay gesture -->
+<div class="w-8 h-1 bg-surface-bright rounded-full mb-1 opacity-70"></div>
+<!-- Source Language Subtitle (Soft Grey/Yellow) -->
+<span class="text-label-md font-label-md text-secondary tracking-wide drop-shadow-sm font-medium">
+                  これは本当にすごいです！
+                </span>
+<!-- Translated Target Subtitle (Live Coral & White High Contrast) -->
+<span class="text-headline-sm font-headline-sm text-on-surface font-bold tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+                  "This is truly incredible!"
+                </span>
+<!-- On-device Latency & Language Tag -->
+<div class="flex items-center gap-2 mt-1 pt-1 border-t border-white/5 w-full justify-center">
+<span class="text-label-sm font-label-sm text-tertiary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">offline_bolt</span> 24ms offline
+                  </span>
+<span class="text-outline text-label-sm">•</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant font-medium">JA <span class="text-primary-container">→</span> EN</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Audio Indicator Strip Below Player -->
+<div class="mt-3 flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full neu-recessed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-[14px]">graphic_eq</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">System Audio Intercept Active</span>
+</div>
+<span class="text-label-sm font-label-sm font-bold text-tertiary">Live Subtitles</span>
+</div>
+</div>
+</div>
+<!-- Bottom Interactive Actions & Pagination Cluster -->
+<div class="w-full flex flex-col items-center gap-5 mt-auto pt-2">
+<!-- Pagination Dots (Slide 1 Active - Screen 2 in Onboarding) -->
+<div class="flex items-center gap-2 p-1.5 rounded-full neu-recessed">
+<span class="w-6 h-2 rounded-full bg-primary-container coral-glow-subtle transition-all duration-300"></span>
+<span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>
+<span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>
+<span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>
+</div>
+<!-- Primary Call to Action Button -->
+<button class="w-full py-4 px-6 rounded-full bg-primary-container hover:bg-[#e86452] active:scale-[0.98] text-white font-label-lg font-bold tracking-wide flex items-center justify-center gap-2 transition-all duration-150 coral-glow group">
+<span>Get Started</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform duration-200">arrow_forward</span>
+</button>
+<!-- Terms and Privacy Minimal Sub-text -->
+<p class="text-label-sm font-label-sm text-outline text-center">
+          Private, fast, on-device translation. No audio leaves your phone.
+        </p>
+</div>
+</main>
+<!-- Android Gesture Pill Navigation Handle -->
+<footer class="w-full py-2 flex justify-center items-center">
+<div class="w-32 h-1 bg-surface-container-highest rounded-full"></div>
+</footer>
+</div>
+</body></html>

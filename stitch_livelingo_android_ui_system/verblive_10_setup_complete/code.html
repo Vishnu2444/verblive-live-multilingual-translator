@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LiveLingo - Setup Complete</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#37393f",
+            "primary": "#ffb4a8",
+            "surface": "#111318",
+            "secondary-fixed-dim": "#cebdff",
+            "background": "#111318",
+            "inverse-primary": "#a93628",
+            "primary-container": "#fb725e",
+            "on-secondary-container": "#bea8ff",
+            "error": "#ffb4ab",
+            "primary-fixed": "#ffdad4",
+            "on-error": "#690005",
+            "surface-container-lowest": "#0c0e13",
+            "surface-container-high": "#282a2f",
+            "primary-fixed-dim": "#ffb4a8",
+            "surface-variant": "#33353a",
+            "tertiary-fixed-dim": "#4ae176",
+            "tertiary": "#4ae176",
+            "on-tertiary-fixed": "#002109",
+            "surface-container-low": "#1a1b21",
+            "secondary-fixed": "#e8ddff",
+            "on-tertiary": "#003915",
+            "secondary-container": "#4f319c",
+            "on-error-container": "#ffdad6",
+            "on-surface": "#e2e2e9",
+            "surface-tint": "#ffb4a8",
+            "on-tertiary-fixed-variant": "#005321",
+            "outline-variant": "#58413e",
+            "on-primary-fixed-variant": "#881e13",
+            "tertiary-container": "#00b452",
+            "on-primary-container": "#6d0803",
+            "outline": "#a78a86",
+            "on-primary-fixed": "#410000",
+            "on-secondary-fixed": "#21005e",
+            "on-background": "#e2e2e9",
+            "surface-dim": "#111318",
+            "surface-container-highest": "#33353a",
+            "on-primary": "#670401",
+            "error-container": "#93000a",
+            "on-secondary": "#381385",
+            "inverse-surface": "#e2e2e9",
+            "inverse-on-surface": "#2e3036",
+            "on-secondary-fixed-variant": "#4f319c",
+            "on-surface-variant": "#dfbfba",
+            "tertiary-fixed": "#6bff8f",
+            "on-tertiary-container": "#003d17",
+            "surface-container": "#1e2025",
+            "secondary": "#cebdff"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    
+    /* Neumorphic Extrusions & Insets */
+    .neu-raised-card {
+      box-shadow: -4px -4px 12px rgba(255, 255, 255, 0.035), 6px 6px 18px rgba(0, 0, 0, 0.65);
+    }
+    .neu-inset-pod {
+      box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.75), inset -2px -2px 6px rgba(255, 255, 255, 0.03);
+    }
+    .neu-convex-btn {
+      box-shadow: -3px -3px 8px rgba(255, 255, 255, 0.05), 5px 5px 14px rgba(0, 0, 0, 0.55);
+    }
+    .neu-coral-btn {
+      box-shadow: 0 8px 24px rgba(251, 114, 94, 0.35), -2px -2px 6px rgba(255, 255, 255, 0.12);
+    }
+    .neu-coral-btn:active {
+      box-shadow: inset 2px 2px 6px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(251, 114, 94, 0.25);
+    }
+    .neu-success-glow {
+      box-shadow: 0 0 35px rgba(74, 225, 118, 0.28), -4px -4px 12px rgba(255, 255, 255, 0.04), 6px 6px 16px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex items-center justify-center p-0 sm:p-4 select-none">
+<!-- Mobile Container / Mockup Device Shell -->
+<div class="relative w-full max-w-[412px] min-h-screen sm:min-h-[860px] sm:max-h-[900px] sm:rounded-[40px] bg-surface flex flex-col justify-between overflow-hidden sm:border-[8px] sm:border-surface-container-high shadow-2xl">
+<!-- Android Native Status Bar -->
+<div class="w-full pt-3 px-6 flex justify-between items-center z-20 text-on-surface-variant font-label-md">
+<span class="font-semibold text-on-surface text-body-sm font-body-sm">9:41</span>
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-[16px]">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[16px]">wifi</span>
+<span class="material-symbols-outlined text-[18px]">battery_full</span>
+</div>
+</div>
+<!-- Centered Brand Minimal Bar (Linear Setup Flow Context) -->
+<header class="w-full px-6 pt-3 pb-2 flex items-center justify-between z-10">
+<div class="w-8"></div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[24px]">graphic_eq</span>
+<span class="text-headline-sm font-headline-sm font-bold tracking-tight text-on-surface">LiveLingo</span>
+</div>
+<div class="w-8 flex justify-end">
+<span class="text-label-sm font-label-sm text-tertiary font-bold px-2 py-0.5 rounded-full bg-surface-container-highest">STEP 10</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-6 flex flex-col items-center justify-center py-4 z-10">
+<!-- Hero Neumorphic Success Pod with concentric rings & glow -->
+<div class="relative flex items-center justify-center mb-6">
+<!-- Ambient Radial Glow -->
+<div class="absolute w-44 h-44 rounded-full bg-tertiary/10 blur-2xl pointer-events-none"></div>
+<!-- Outer Embossed Concentric Ring 2 -->
+<div class="w-36 h-36 rounded-full p-2.5 neu-inset-pod flex items-center justify-center bg-surface-container-lowest">
+<!-- Outer Embossed Concentric Ring 1 -->
+<div class="w-28 h-28 rounded-full p-2.5 bg-surface-container neu-raised-card flex items-center justify-center">
+<!-- Center Green Success Circle -->
+<div class="w-20 h-20 rounded-full bg-gradient-to-br from-tertiary to-tertiary-container flex items-center justify-center neu-success-glow relative">
+<span class="material-symbols-outlined text-on-tertiary text-[44px] font-bold" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+</div>
+<!-- Floating Acoustic Visualizer Sparks -->
+<div class="absolute -top-1 -right-1 px-2.5 py-1 rounded-full bg-surface-container-high neu-convex-btn flex items-center gap-1.5 border border-surface-bright/20">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-label-sm font-label-sm text-tertiary">Engine Ready</span>
+</div>
+</div>
+<!-- Headline & Subtitle -->
+<div class="text-center mb-6">
+<h1 class="text-headline-lg font-headline-lg text-on-surface tracking-tight mb-2">You're All Set!</h1>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-[310px] mx-auto leading-relaxed">
+          LiveLingo is configured and ready to generate real-time subtitles across any app.
+        </p>
+</div>
+<!-- Recessed Summary Checklist Pod -->
+<div class="w-full bg-surface-container-lowest neu-inset-pod rounded-DEFAULT p-4 mb-4 flex flex-col gap-3">
+<!-- Checklist Item 1 -->
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded-full bg-tertiary/15 flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="text-label-lg font-label-lg text-on-surface leading-tight">Permissions granted</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Audio Capture &amp; Overlay enabled</span>
+</div>
+</div>
+<div class="w-full h-[1px] bg-surface-variant/40"></div>
+<!-- Checklist Item 2 -->
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded-full bg-tertiary/15 flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="text-label-lg font-label-lg text-on-surface leading-tight">Language set</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">English → Tamil (Auto-detect)</span>
+</div>
+</div>
+<div class="w-full h-[1px] bg-surface-variant/40"></div>
+<!-- Checklist Item 3 -->
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded-full bg-tertiary/15 flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="text-label-lg font-label-lg text-on-surface leading-tight">Offline AI model active</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Whisper Base on-device ready</span>
+</div>
+</div>
+</div>
+<!-- Quick Tip Ambient Card -->
+<div class="w-full bg-surface-container neu-raised-card rounded-DEFAULT p-3.5 flex items-start gap-3 border border-surface-bright/20">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary-container flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">lightbulb</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-snug">
+<span class="font-semibold text-on-surface">Pro tip:</span> Tap <span class="text-primary-container font-medium">"Start Live Captions"</span> on your home screen or trigger the floating HUD anytime.
+        </p>
+</div>
+</main>
+<!-- Bottom Action & System Navigation Bar (Shell suppressed for Linear Flow) -->
+<div class="w-full px-6 pb-6 pt-2 z-20 flex flex-col items-center gap-4">
+<!-- Primary CTA: Go to Home Button -->
+<button class="w-full py-4 px-6 rounded-full bg-primary-container text-on-surface font-label-lg font-bold neu-coral-btn flex items-center justify-center gap-2 active:scale-95 transition-transform duration-150 text-white cursor-pointer group" onclick="handleGoToHome()">
+<span>Go to Home</span>
+<span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform duration-150">arrow_forward</span>
+</button>
+<!-- Android Home Bar Pill -->
+<div class="w-32 h-1 bg-surface-variant rounded-full mt-1"></div>
+</div>
+</div>
+<script>
+    function handleGoToHome() {
+      // Micro-interaction simulation
+      const btn = document.querySelector('button');
+      btn.style.transform = 'scale(0.96)';
+      setTimeout(() => {
+        btn.style.transform = 'scale(1)';
+        console.log('Navigating to LiveLingo Home Dashboard...');
+      }, 150);
+    }
+  </script>
+</body></html>

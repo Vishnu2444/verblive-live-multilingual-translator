@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VerbLive - Instant Translation Onboarding</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Plus Jakarta Sans Font -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#37393f",
+            "primary": "#ffb4a8",
+            "surface": "#111318",
+            "secondary-fixed-dim": "#cebdff",
+            "background": "#111318",
+            "inverse-primary": "#a93628",
+            "primary-container": "#fb725e",
+            "on-secondary-container": "#bea8ff",
+            "error": "#ffb4ab",
+            "primary-fixed": "#ffdad4",
+            "on-error": "#690005",
+            "surface-container-lowest": "#0c0e13",
+            "surface-container-high": "#282a2f",
+            "primary-fixed-dim": "#ffb4a8",
+            "surface-variant": "#33353a",
+            "tertiary-fixed-dim": "#4ae176",
+            "tertiary": "#4ae176",
+            "on-tertiary-fixed": "#002109",
+            "surface-container-low": "#1a1b21",
+            "secondary-fixed": "#e8ddff",
+            "on-tertiary": "#003915",
+            "secondary-container": "#4f319c",
+            "on-error-container": "#ffdad6",
+            "on-surface": "#e2e2e9",
+            "surface-tint": "#ffb4a8",
+            "on-tertiary-fixed-variant": "#005321",
+            "outline-variant": "#58413e",
+            "on-primary-fixed-variant": "#881e13",
+            "tertiary-container": "#00b452",
+            "on-primary-container": "#6d0803",
+            "outline": "#a78a86",
+            "on-primary-fixed": "#410000",
+            "on-secondary-fixed": "#21005e",
+            "on-background": "#e2e2e9",
+            "surface-dim": "#111318",
+            "surface-container-highest": "#33353a",
+            "on-primary": "#670401",
+            "error-container": "#93000a",
+            "on-secondary": "#381385",
+            "inverse-surface": "#e2e2e9",
+            "inverse-on-surface": "#2e3036",
+            "on-secondary-fixed-variant": "#4f319c",
+            "on-surface-variant": "#dfbfba",
+            "tertiary-fixed": "#6bff8f",
+            "on-tertiary-container": "#003d17",
+            "surface-container": "#1e2025",
+            "secondary": "#cebdff"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    
+    /* Neumorphic Extrusion and Concave Insets */
+    .neu-raised-card {
+      background: #181b22;
+      box-shadow: -4px -4px 12px rgba(255, 255, 255, 0.03), 8px 8px 24px rgba(0, 0, 0, 0.7);
+    }
+    
+    .neu-inset-bay {
+      background: #111318;
+      box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.85), inset -2px -2px 6px rgba(255, 255, 255, 0.03);
+    }
+
+    .neu-inset-subtle {
+      box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.7), inset -1px -1px 3px rgba(255, 255, 255, 0.02);
+    }
+
+    .neu-coral-btn {
+      box-shadow: 0 10px 24px -4px rgba(251, 114, 94, 0.45), -2px -2px 8px rgba(255, 255, 255, 0.08);
+    }
+
+    .neu-coral-btn:active {
+      box-shadow: inset 2px 2px 6px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(251, 114, 94, 0.3);
+    }
+
+    .neu-raised-pill {
+      background: #1e2027;
+      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.03), 3px 3px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .bubble-coral {
+      background: linear-gradient(135deg, #fb725e 0%, #e04f3b 100%);
+      box-shadow: 0 12px 28px -4px rgba(251, 114, 94, 0.5), -2px -2px 8px rgba(255, 255, 255, 0.15);
+    }
+
+    .bubble-purple {
+      background: linear-gradient(135deg, #4f319c 0%, #351a7a 100%);
+      box-shadow: 0 12px 28px -4px rgba(79, 49, 156, 0.6), -2px -2px 8px rgba(255, 255, 255, 0.08);
+    }
+
+    /* Soundwave pulsation */
+    @keyframes wavePulse {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+    .wave-bar {
+      animation: wavePulse 1.4s ease-in-out infinite;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface antialiased min-h-screen flex items-center justify-center p-0 sm:p-4 select-none">
+<!-- Mobile Android Frame Simulation -->
+<main class="w-full max-w-[412px] h-[884px] sm:h-[860px] max-h-[915px] bg-surface flex flex-col justify-between overflow-hidden relative sm:rounded-lg shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] border border-surface-variant/20">
+<!-- Top Status Bar & App Header -->
+<header class="w-full pt-2 px-6 pb-2 shrink-0 z-20">
+<!-- Android System Status Bar -->
+<div class="flex justify-between items-center text-body-sm font-body-sm text-on-surface-variant/80 pb-3 pt-1">
+<span class="font-semibold tracking-tight text-body-md font-body-md text-on-surface">09:41</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="wifi">wifi</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="signal_cellular_alt">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface" data-icon="battery_full">battery_full</span>
+</div>
+</div>
+<!-- App Header Bar with Skip Action -->
+<div class="flex items-center justify-between mt-1">
+<!-- Brand Logo / Soundwave -->
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center neu-raised-pill">
+<span class="material-symbols-outlined text-primary-container text-[20px]" data-icon="graphic_eq">graphic_eq</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">VerbLive</span>
+</div>
+<!-- Skip Action -->
+<button class="neu-raised-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md font-semibold text-on-surface-variant hover:text-on-surface active:scale-95 transition-all">
+          Skip
+        </button>
+</div>
+</header>
+<!-- Main Content Canvas (Hero Stage + Text) -->
+<section class="flex-1 flex flex-col justify-center px-6 py-2 overflow-y-auto">
+<!-- Visual Display Bay: Neumorphic Inset with Floating 3D Cards -->
+<div class="relative w-full aspect-[4/3] max-h-[300px] rounded-lg neu-inset-bay p-4 flex items-center justify-center overflow-hidden mb-6 border border-surface-variant/10">
+<!-- Ambient Radial Glows -->
+<div class="absolute -top-10 -left-10 w-44 h-44 rounded-full bg-primary-container/15 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-10 -right-10 w-48 h-48 rounded-full bg-secondary-container/25 blur-3xl pointer-events-none"></div>
+<!-- Concentric Radial Acoustic Wave Rings -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-64 h-64 rounded-full border border-surface-variant/20 opacity-30"></div>
+<div class="w-48 h-48 rounded-full border border-primary-container/20 opacity-40"></div>
+<div class="w-32 h-32 rounded-full border border-secondary/20 opacity-30"></div>
+</div>
+<!-- Translation Graphic Representation -->
+<div class="relative z-10 w-full flex items-center justify-center gap-2">
+<!-- Source Card "A" (English/Global) -->
+<div class="bubble-coral w-24 h-24 sm:w-28 sm:h-28 rounded-lg flex flex-col items-center justify-center text-on-primary p-3 relative transform -rotate-3 transition-transform hover:scale-105 duration-300">
+<!-- Source Tag Badge -->
+<span class="absolute top-2 left-2.5 text-[9px] uppercase tracking-wider font-extrabold px-1.5 py-0.5 rounded-full bg-black/25 text-white">SRC</span>
+<span class="text-display-lg font-display-lg font-extrabold leading-none text-white drop-shadow-md">A</span>
+<span class="text-[11px] font-semibold text-white/90 mt-1">English</span>
+</div>
+<!-- Connecting Dynamic Transfer Bridge -->
+<div class="flex flex-col items-center justify-center -mx-1 z-20">
+<div class="w-9 h-9 rounded-full bg-surface-container-high border border-surface-bright flex items-center justify-center neu-raised-pill shadow-lg text-primary-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="sync_alt">sync_alt</span>
+</div>
+<!-- Dynamic Mini Waveform Ripple below transfer icon -->
+<div class="flex items-center gap-0.5 mt-2 h-4">
+<div class="w-1 bg-primary-container rounded-full wave-bar" style="animation-delay: 0.1s;"></div>
+<div class="w-1 bg-secondary rounded-full wave-bar" style="animation-delay: 0.3s;"></div>
+<div class="w-1 bg-primary-container rounded-full wave-bar" style="animation-delay: 0.2s;"></div>
+</div>
+</div>
+<!-- Destination Card "文" (Multilingual / Local) -->
+<div class="bubble-purple w-24 h-24 sm:w-28 sm:h-28 rounded-lg flex flex-col items-center justify-center text-on-secondary p-3 relative transform rotate-3 transition-transform hover:scale-105 duration-300">
+<!-- Target Tag Badge -->
+<span class="absolute top-2 right-2.5 text-[9px] uppercase tracking-wider font-extrabold px-1.5 py-0.5 rounded-full bg-black/30 text-secondary-fixed">LIVE</span>
+<span class="text-display-lg font-display-lg font-extrabold leading-none text-white drop-shadow-md">文</span>
+<span class="text-[11px] font-semibold text-secondary-fixed mt-1">Tamil / 日本語</span>
+</div>
+</div>
+<!-- Floating Chip: Zero Delay Indicator -->
+<div class="absolute bottom-3 left-1/2 transform -translate-x-1/2 flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest/85 backdrop-blur-md border border-surface-variant/30 neu-inset-subtle">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-ping"></span>
+<span class="text-label-sm font-label-sm text-tertiary tracking-wider font-bold">REAL-TIME ML ENGINE</span>
+</div>
+</div>
+<!-- Typography & Narrative Section -->
+<div class="text-center px-2">
+<h1 class="font-headline-lg text-headline-lg font-extrabold text-on-surface tracking-tight mb-2">
+          Instant Translation
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed max-w-[320px] mx-auto">
+          Translate speech into your preferred language in real-time with zero audio lag.
+        </p>
+<!-- Secondary Sub-feature Highlights -->
+<div class="mt-4 flex items-center justify-center gap-3 text-label-md font-label-md text-on-surface-variant/90">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary-container" data-icon="bolt">bolt</span>
+<span>Zero Lag</span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="lock">lock</span>
+<span>100% Private</span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="offline_bolt">offline_bolt</span>
+<span>Offline</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Flow Controls (Pagination + Next CTA + Android Gesture Nav) -->
+<footer class="w-full px-6 pb-4 pt-2 shrink-0 z-20 flex flex-col items-center">
+<!-- Pagination Dots (Screen 2 of 3 Active) -->
+<div aria-label="Onboarding Progress" class="flex items-center justify-center gap-2 mb-5">
+<div class="w-2 h-2 rounded-full bg-surface-container-highest transition-all duration-300"></div>
+<div class="w-6 h-2 rounded-full bg-primary-container shadow-[0_0_12px_rgba(251,114,94,0.6)] transition-all duration-300"></div>
+<div class="w-2 h-2 rounded-full bg-surface-container-highest transition-all duration-300"></div>
+</div>
+<!-- Full-width Primary Coral CTA Button -->
+<button class="w-full h-14 rounded-full bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-bold tracking-wide flex items-center justify-center gap-2 neu-coral-btn active:scale-[0.98] transition-all">
+<span class="text-white font-bold">Next</span>
+<span class="material-symbols-outlined text-white text-[20px] font-bold" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<!-- Trust Footnote -->
+<p class="mt-3 text-[11px] font-body-sm text-on-surface-variant/60 tracking-normal flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-on-surface-variant/70" data-icon="memory">memory</span>
+<span>On-device neural inference • No cloud latency</span>
+</p>
+<!-- Android System Gesture Home Bar Indicator -->
+<div class="w-32 h-1 bg-on-surface-variant/40 rounded-full mt-3 mb-1"></div>
+</footer>
+</main>
+</body></html>

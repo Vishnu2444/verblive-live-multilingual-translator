@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LiveLingo - Caption Mode Selection</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Forms and Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed": "#410000",
+            "on-surface-variant": "#dfbfba",
+            "error-container": "#93000a",
+            "primary": "#ffb4a8",
+            "tertiary-container": "#00b452",
+            "surface-container-lowest": "#0c0e13",
+            "surface-container-low": "#1a1b21",
+            "surface-container-high": "#282a2f",
+            "surface-container": "#1e2025",
+            "primary-fixed-dim": "#ffb4a8",
+            "surface": "#111318",
+            "background": "#111318",
+            "inverse-surface": "#e2e2e9",
+            "surface-variant": "#33353a",
+            "on-tertiary-fixed-variant": "#005321",
+            "on-secondary-container": "#bea8ff",
+            "secondary-fixed-dim": "#cebdff",
+            "inverse-on-surface": "#2e3036",
+            "surface-tint": "#ffb4a8",
+            "surface-container-highest": "#33353a",
+            "on-error": "#690005",
+            "on-primary-container": "#6d0803",
+            "on-tertiary-container": "#003d17",
+            "on-secondary-fixed-variant": "#4f319c",
+            "error": "#ffb4ab",
+            "on-primary-fixed-variant": "#881e13",
+            "secondary": "#cebdff",
+            "inverse-primary": "#a93628",
+            "secondary-fixed": "#e8ddff",
+            "tertiary-fixed": "#6bff8f",
+            "outline": "#a78a86",
+            "primary-fixed": "#ffdad4",
+            "secondary-container": "#4f319c",
+            "on-secondary-fixed": "#21005e",
+            "primary-container": "#fb725e",
+            "on-primary": "#670401",
+            "tertiary-fixed-dim": "#4ae176",
+            "outline-variant": "#58413e",
+            "on-background": "#e2e2e9",
+            "surface-dim": "#111318",
+            "on-tertiary-fixed": "#002109",
+            "tertiary": "#4ae176",
+            "on-surface": "#e2e2e9",
+            "on-secondary": "#381385",
+            "on-error-container": "#ffdad6",
+            "on-tertiary": "#003915",
+            "surface-bright": "#37393f"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Neumorphic Tactical Tokens */
+    .neu-raised {
+      background: #1a1d25;
+      box-shadow: -4px -4px 10px rgba(255, 255, 255, 0.04), 6px 6px 16px rgba(0, 0, 0, 0.60);
+    }
+    .neu-raised-coral {
+      background: #1a1d25;
+      box-shadow: -4px -4px 12px rgba(251, 114, 94, 0.12), 6px 6px 20px rgba(0, 0, 0, 0.65), 0 0 0 1.5px #fb725e;
+    }
+    .neu-recessed {
+      background: #0d0f13;
+      box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.75), inset -2px -2px 5px rgba(255, 255, 255, 0.03);
+    }
+    .neu-pill-active {
+      background: #fb725e;
+      box-shadow: 0 6px 20px rgba(251, 114, 94, 0.40);
+    }
+    .neu-button-pressed:active {
+      box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.60);
+      transform: scale(0.985);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased font-body-md select-none min-h-screen overflow-x-hidden flex justify-center items-center">
+<!-- Mobile Device Shell Frame -->
+<div class="relative w-full max-w-md h-screen max-h-[920px] bg-surface overflow-hidden flex flex-col justify-between shadow-2xl rounded-[2.5rem] border border-surface-variant/40">
+<!-- BACKGROUND DASHBOARD (Screen 11 - Context behind scrim) -->
+<div class="absolute inset-0 flex flex-col pointer-events-none filter blur-sm scale-[0.98] opacity-40 transition-all duration-300">
+<!-- Top App Bar Mock in background -->
+<header class="flex justify-between items-center w-full px-4 py-3 bg-surface">
+<div class="text-headline-md font-headline-lg font-bold tracking-tight text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">graphic_eq</span>
+<span>LiveLingo</span>
+</div>
+<button class="w-10 h-10 rounded-full neu-raised flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<!-- Background Dashboard Cards preview -->
+<main class="flex-1 px-4 py-3 space-y-4">
+<!-- App target selection card -->
+<div class="neu-raised rounded-DEFAULT p-4 space-y-2">
+<span class="text-label-sm font-label-sm text-outline">LISTEN TO SOURCE</span>
+<div class="flex items-center justify-between text-body-md font-body-md text-on-surface">
+<span>All supported apps</span>
+<span class="material-symbols-outlined text-outline">expand_more</span>
+</div>
+</div>
+<!-- Languages row -->
+<div class="grid grid-cols-2 gap-3">
+<div class="neu-raised rounded-DEFAULT p-3">
+<span class="text-label-sm font-label-sm text-outline">SPOKEN LANGUAGE</span>
+<p class="text-body-md font-body-md font-semibold text-on-surface mt-1">Auto-detect</p>
+</div>
+<div class="neu-raised rounded-DEFAULT p-3">
+<span class="text-label-sm font-label-sm text-outline">CAPTION LANGUAGE</span>
+<p class="text-body-md font-body-md font-semibold text-on-surface mt-1">Tamil (தமிழ்)</p>
+</div>
+</div>
+<!-- Mode preview pill selector -->
+<div class="neu-raised rounded-DEFAULT p-4 space-y-3">
+<div class="flex justify-between items-center">
+<span class="text-label-sm font-label-sm text-outline">CAPTIONS MODE</span>
+<span class="text-label-sm font-label-sm text-primary-container">Editing</span>
+</div>
+<div class="neu-recessed p-1 rounded-full flex gap-1">
+<div class="flex-1 text-center py-1.5 rounded-full bg-primary-container text-on-primary-container text-label-md font-label-md font-bold">Translation</div>
+<div class="flex-1 text-center py-1.5 rounded-full text-outline text-label-md font-label-md">Both</div>
+<div class="flex-1 text-center py-1.5 rounded-full text-outline text-label-md font-label-md">Original</div>
+</div>
+</div>
+</main>
+</div>
+<!-- SEMANTIC DARK MODAL SCRIM -->
+<div class="absolute inset-0 bg-surface-container-lowest/80 backdrop-blur-md z-30 transition-opacity"></div>
+<!-- SCREEN 15: BOTTOM SHEET MODAL (Caption Mode Selection) -->
+<div class="relative z-40 w-full mt-auto bg-surface-container rounded-t-[2.25rem] shadow-[0_-8px_32px_rgba(0,0,0,0.85)] border-t border-surface-bright/20 flex flex-col max-h-[88%] animate-in slide-in-from-bottom duration-300">
+<!-- Top Grab Handle / Drag Pill -->
+<div class="w-full flex justify-center pt-3 pb-1 cursor-grab active:cursor-grabbing">
+<div class="w-12 h-1.5 rounded-full bg-surface-variant/80"></div>
+</div>
+<!-- Sheet Header -->
+<div class="px-5 pt-2 pb-3 border-b border-surface-variant/30">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full neu-recessed flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]">subtitles</span>
+</div>
+<div>
+<h2 class="text-headline-sm font-headline-sm font-bold text-on-surface tracking-tight">Captions Mode</h2>
+<p class="text-body-sm font-body-sm text-outline">Choose what text appears in the live floating HUD</p>
+</div>
+</div>
+<button aria-label="Close modal" class="w-8 h-8 rounded-full neu-raised flex items-center justify-center text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Scrollable Mode Cards Area -->
+<div class="px-4 py-4 overflow-y-auto space-y-3.5 custom-scrollbar">
+<!-- CARD 1: TRANSLATION (ACTIVE / SELECTED) -->
+<div class="neu-raised-coral rounded-DEFAULT p-4 relative cursor-pointer transition-all duration-200">
+<!-- Top Row: Icon Badge, Title, Radio Check -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full neu-pill-active flex items-center justify-center text-on-primary-container shadow-md">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">translate</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-body-lg font-headline-sm font-bold text-on-surface">Translation</h3>
+<span class="px-2 py-0.5 rounded-full neu-recessed text-primary-container text-label-sm font-label-sm">Active</span>
+</div>
+<p class="text-body-sm font-body-sm text-primary">Show only translated text</p>
+</div>
+</div>
+<!-- Checkmark Radio -->
+<div class="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shadow-[0_2px_8px_rgba(251,114,94,0.4)]">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</div>
+</div>
+<!-- Live Preview HUD Pill Box -->
+<div class="mt-3.5 neu-recessed rounded-xl p-3 border border-primary-container/20">
+<div class="flex items-center justify-between text-label-sm font-label-sm text-outline mb-1.5">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> HUD PREVIEW (TAMIL)
+              </span>
+<span class="text-[10px] text-outline-variant">Single Line</span>
+</div>
+<p class="text-body-md font-body-md font-bold text-white tracking-wide leading-relaxed">
+              "இது உண்மையிலேயே அற்புதம்!"
+            </p>
+</div>
+<!-- Use Case Description -->
+<div class="mt-2.5 flex items-center gap-1.5 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[15px]">recommend</span>
+<span>Best for watching foreign movies, anime &amp; streaming without clutter.</span>
+</div>
+</div>
+<!-- CARD 2: BOTH (DUAL SUBTITLES) -->
+<div class="neu-raised rounded-DEFAULT p-4 relative cursor-pointer border border-surface-bright/20 hover:border-surface-bright/60 transition-all duration-200">
+<!-- Top Row: Icon Badge, Title, Radio Inactive -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full neu-recessed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">dynamic_feed</span>
+</div>
+<div>
+<h3 class="text-body-lg font-headline-sm font-bold text-on-surface">Both (Dual Subtitles)</h3>
+<p class="text-body-sm font-body-sm text-outline">Original speech + Translation</p>
+</div>
+</div>
+<!-- Inactive Radio -->
+<div class="w-6 h-6 rounded-full neu-recessed border border-surface-variant flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-transparent"></div>
+</div>
+</div>
+<!-- Live Preview HUD Pill Box (Dual Text) -->
+<div class="mt-3.5 neu-recessed rounded-xl p-3 border border-surface-variant/30">
+<div class="flex items-center justify-between text-label-sm font-label-sm text-outline mb-1.5">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> DUAL HUD PREVIEW
+              </span>
+<span class="text-[10px] text-outline-variant">Japanese + Tamil</span>
+</div>
+<!-- Japanese Source -->
+<p class="text-body-sm font-body-sm text-amber-200/90 font-medium">
+              これは本当にすごいです！
+            </p>
+<!-- Tamil Translation -->
+<p class="text-body-md font-body-md font-bold text-white mt-0.5">
+              இது உண்மையிலேயே அற்புதம்!
+            </p>
+</div>
+<!-- Use Case Description -->
+<div class="mt-2.5 flex items-center gap-1.5 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[15px]">school</span>
+<span>Best for language learners, dual comprehension &amp; speech study.</span>
+</div>
+</div>
+<!-- CARD 3: ORIGINAL ONLY -->
+<div class="neu-raised rounded-DEFAULT p-4 relative cursor-pointer border border-surface-bright/20 hover:border-surface-bright/60 transition-all duration-200">
+<!-- Top Row: Icon Badge, Title, Radio Inactive -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full neu-recessed flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[20px]">record_voice_over</span>
+</div>
+<div>
+<h3 class="text-body-lg font-headline-sm font-bold text-on-surface">Original Only</h3>
+<p class="text-body-sm font-body-sm text-outline">Show verbatim source speech</p>
+</div>
+</div>
+<!-- Inactive Radio -->
+<div class="w-6 h-6 rounded-full neu-recessed border border-surface-variant flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-transparent"></div>
+</div>
+</div>
+<!-- Live Preview HUD Pill Box (Verbatim) -->
+<div class="mt-3.5 neu-recessed rounded-xl p-3 border border-surface-variant/30">
+<div class="flex items-center justify-between text-label-sm font-label-sm text-outline mb-1.5">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> TRANSCRIPT PREVIEW
+              </span>
+<span class="text-[10px] text-outline-variant">Source Voice</span>
+</div>
+<p class="text-body-md font-body-md font-bold text-white">
+              "これは本当にすごいです！"
+            </p>
+</div>
+<!-- Use Case Description -->
+<div class="mt-2.5 flex items-center gap-1.5 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-outline text-[15px]">hearing</span>
+<span>Best for accessibility, noisy venues &amp; live transcription logs.</span>
+</div>
+</div>
+</div>
+<!-- Sheet Footer Actions -->
+<div class="p-4 bg-surface-container-high/60 border-t border-surface-variant/40 flex items-center gap-3">
+<!-- Cancel Button -->
+<button class="flex-1 py-3.5 px-4 rounded-full neu-raised text-on-surface text-body-md font-headline-sm font-semibold active:scale-95 transition-all text-center">
+          Cancel
+        </button>
+<!-- Apply Button -->
+<button class="flex-[1.5] py-3.5 px-6 rounded-full neu-pill-active text-on-primary-container text-body-md font-headline-sm font-bold flex items-center justify-center gap-2 neu-button-pressed transition-all">
+<span>Apply Mode</span>
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+    // Micro-interactions for interactive preview card toggle
+    document.querySelectorAll('.space-y-3\\.5 > div').forEach((card, index) => {
+      card.addEventListener('click', function() {
+        // Toggle selected styles visually
+        document.querySelectorAll('.space-y-3\\.5 > div').forEach(c => {
+          c.classList.remove('neu-raised-coral');
+          c.classList.add('neu-raised');
+          const radio = c.querySelector('.rounded-full.flex.items-center.justify-center');
+          if (radio) {
+            radio.className = "w-6 h-6 rounded-full neu-recessed border border-surface-variant flex items-center justify-center";
+            radio.innerHTML = '<div class="w-2 h-2 rounded-full bg-transparent"></div>';
+          }
+        });
+
+        this.classList.remove('neu-raised');
+        this.classList.add('neu-raised-coral');
+        const activeRadio = this.querySelector('.rounded-full.flex.items-center.justify-center');
+        if (activeRadio) {
+          activeRadio.className = "w-6 h-6 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shadow-[0_2px_8px_rgba(251,114,94,0.4)]";
+          activeRadio.innerHTML = '<span class="material-symbols-outlined text-[16px] font-bold">check</span>';
+        }
+      });
+    });
+  </script>
+</body></html>
